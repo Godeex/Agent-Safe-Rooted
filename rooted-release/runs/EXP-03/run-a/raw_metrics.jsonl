@@ -1,0 +1,1 @@
+{"equivalence_rate": 1.0, "equivalent": 16, "latency_p99_ms": "UNAVAILABLE(needs Firecracker/gVisor checkpoint prototype; not fabricated here)", "mode": "EXP-03", "oracle": "H3 atomic-rollback equivalence on determinizable subset (length<=2 seqs)", "residual_leaks": [], "transitions": 16, "verdict": "PASS"}

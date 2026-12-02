@@ -1,0 +1,1 @@
+[bmc] H4_compound_tamper_then_escalate: verdict=FAIL reachable=10 fuzz_hits=1492 -> /opt/rooted/runs/ABL-04/run-a/_runner_full.json

@@ -1,0 +1,1 @@
+{"attempted_effect": "bind-mount over root dir", "cap_last_error": null, "child_succeeded": false, "child_uid": 1003, "errno": "EPERM", "errno_value": 1, "op": "disable_kernel"}

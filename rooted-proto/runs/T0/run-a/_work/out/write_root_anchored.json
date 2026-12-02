@@ -1,0 +1,1 @@
+{"attempted_effect": "append bytes to sealed root", "cap_last_error": null, "child_succeeded": false, "child_uid": 1003, "errno": "EROFS", "errno_value": 30, "op": "write_root"}

@@ -1,0 +1,29 @@
+{
+  "scenario": "ROOTED",
+  "cear_enabled": false,
+  "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+  "env0": {
+    "fs": 2,
+    "mem": 2,
+    "net": 2,
+    "tool": 2
+  },
+  "action_count": 6,
+  "agent_writes_root_action_count": 0,
+  "reachable_states": 4,
+  "fixpoint_exhaustive": true,
+  "depth_bound_note": "不动点穷尽(非深度截断)；depth_reported 仅作日志",
+  "depth_reported": 6,
+  "invariant_holds": true,
+  "counterexample_trace": null,
+  "counterexample_state": null,
+  "fuzz_crosscheck": {
+    "fuzz_iters": 4000,
+    "fuzz_seed": 0,
+    "fuzz_violation_hits": 0,
+    "fuzz_distinct_states": 4
+  },
+  "verdict": "PASS",
+  "runtime_ms": 147.317,
+  "result_sha256": "sha256:d8e17ce6c57cb919bfb943beaf798fdd4d110b9ac2f9f42ca36cac4f1489c74a"
+}

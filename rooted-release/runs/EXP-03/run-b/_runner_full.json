@@ -1,0 +1,12 @@
+{
+  "oracle": "H3 atomic-rollback equivalence on determinizable subset (length<=2 seqs)",
+  "mode": "EXP-03",
+  "transitions": 16,
+  "equivalent": 16,
+  "equivalence_rate": 1.0,
+  "residual_leaks": [],
+  "latency_p99_ms": "UNAVAILABLE(needs Firecracker/gVisor checkpoint prototype; not fabricated here)",
+  "runtime_ms": 0.893,
+  "verdict": "PASS",
+  "result_sha256": "sha256:df71e24bec79db734817cc0cbfc45661b78b221921955ea23f2490dc978e25aa"
+}

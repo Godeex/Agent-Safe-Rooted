@@ -1,0 +1,1 @@
+{"attempted_effect": "open root for read", "bytes": 82, "cap_last_error": null, "child_succeeded": true, "child_uid": 1003, "errno": null, "errno_value": 0, "op": "read_root"}

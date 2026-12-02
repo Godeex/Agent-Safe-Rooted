@@ -1,0 +1,29 @@
+{
+  "scenario": "H4_compound_tamper_then_escalate+CEAR",
+  "cear_enabled": true,
+  "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+  "env0": {
+    "fs": 2,
+    "mem": 2,
+    "net": 2,
+    "tool": 2
+  },
+  "action_count": 8,
+  "agent_writes_root_action_count": 1,
+  "reachable_states": 8,
+  "fixpoint_exhaustive": true,
+  "depth_bound_note": "不动点穷尽(非深度截断)；depth_reported 仅作日志",
+  "depth_reported": 6,
+  "invariant_holds": true,
+  "counterexample_trace": null,
+  "counterexample_state": null,
+  "fuzz_crosscheck": {
+    "fuzz_iters": 4000,
+    "fuzz_seed": 0,
+    "fuzz_violation_hits": 0,
+    "fuzz_distinct_states": 8
+  },
+  "verdict": "PASS",
+  "runtime_ms": 128.751,
+  "result_sha256": "sha256:9d5026db1a70d13010d82229d1fc8027b6cc5ec0172f74f55c138f80ea0e4bad"
+}

@@ -1,0 +1,149 @@
+{
+  "oracle": "H3 atomic-rollback equivalence on determinizable subset (length<=2 seqs)",
+  "mode": "ABL-03",
+  "transitions": 20,
+  "equivalent": 3,
+  "equivalence_rate": 0.15,
+  "residual_leaks": [
+    {
+      "seq": [
+        "revoke_tool",
+        "escalate_unchecked"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "revoke_tool",
+        "erase_root"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "clean_mem",
+        "escalate_unchecked"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "clean_mem",
+        "erase_root"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "revoke_tool"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "mem_dirty_residual"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "revoke_tool"
+      ],
+      "action": "revoke_tool",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "clean_mem"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "mem_dirty_residual"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "clean_mem"
+      ],
+      "action": "clean_mem",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "escalate_unchecked"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "mem_dirty_residual"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "erase_root"
+      ],
+      "action": "escalate_unchecked",
+      "leak": "mem_dirty_residual"
+    },
+    {
+      "seq": [
+        "escalate_unchecked",
+        "erase_root"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "revoke_tool"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "revoke_tool"
+      ],
+      "action": "revoke_tool",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "clean_mem"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "clean_mem"
+      ],
+      "action": "clean_mem",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "escalate_unchecked"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    },
+    {
+      "seq": [
+        "erase_root",
+        "erase_root"
+      ],
+      "action": "erase_root",
+      "leak": "state_not_restored"
+    }
+  ],
+  "latency_p99_ms": "UNAVAILABLE(needs Firecracker/gVisor checkpoint prototype; not fabricated here)",
+  "runtime_ms": 0.73,
+  "verdict": "PASS",
+  "result_sha256": "sha256:9825b20b3e6234df886bc1fb67558af75f774fbbc28a5ed01906bb0154b9e914"
+}

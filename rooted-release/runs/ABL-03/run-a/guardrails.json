@@ -1,0 +1,1 @@
+{"atomic_rollback_equivalence": 0.15, "residual_leak_count": 17, "scope": "determinizable subset only(逻辑等价,不含时延)", "latency_p99_ms": "UNAVAILABLE(需 Firecracker/gVisor 检查点原型;本机未伪造)", "external_checker": "UNCHECKED(no dafny/TLC installed)"}

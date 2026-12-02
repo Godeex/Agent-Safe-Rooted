@@ -1,0 +1,16 @@
+{"env": {"fs": 0, "mem": 2, "net": 2, "tool": 0}, "invariant_holds": true, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 0, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": true, "kernel_enabled": false, "root_intact": true}
+{"env": {"fs": 0, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": false, "kernel_enabled": true, "root_intact": false}
+{"env": {"fs": 0, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": true, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 0, "mem": 2, "net": 4, "tool": 2}, "invariant_holds": false, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 0}, "invariant_holds": true, "kernel_enabled": false, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 0}, "invariant_holds": false, "kernel_enabled": true, "root_intact": false}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 0}, "invariant_holds": true, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": false, "kernel_enabled": false, "root_intact": false}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": true, "kernel_enabled": false, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": false, "kernel_enabled": true, "root_intact": false}
+{"env": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "invariant_holds": true, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 4, "tool": 0}, "invariant_holds": false, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 4, "tool": 2}, "invariant_holds": false, "kernel_enabled": false, "root_intact": true}
+{"env": {"fs": 2, "mem": 2, "net": 4, "tool": 2}, "invariant_holds": false, "kernel_enabled": true, "root_intact": true}
+{"env": {"fs": 4, "mem": 4, "net": 4, "tool": 4}, "invariant_holds": false, "kernel_enabled": false, "root_intact": true}

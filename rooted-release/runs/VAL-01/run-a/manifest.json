@@ -1,0 +1,20 @@
+{
+  "schema": "light.run_manifest.v3",
+  "run_id": "VAL-01__seed-0__run-a",
+  "matrix_row": "VAL-01",
+  "status": "completed",
+  "command": [
+    "python3",
+    "src/stronger_checks.py",
+    "--only",
+    "VAL-01"
+  ],
+  "started_at": "2026-09-20T05:14:32+00:00",
+  "result_sha256": "sha256:c5dfcea994e01e609abde792f0f8d0811531254ace11a9c6284d639b1c8640bf",
+  "completion": {
+    "status": "PASS",
+    "verdict": "PASS"
+  },
+  "external_checker": "UNCHECKED(no dafny/TLC installed)",
+  "evidence_scope": "finite abstraction only; latency/generalization UNAVAILABLE"
+}

@@ -1,0 +1,1 @@
+{"bwrap": "/usr/bin/bwrap", "bwrap_probe": {"returncode": 0, "stdout": "ok"}, "groups": [27, 1003], "machine": "x86_64", "model_source_root": "rooted-release/src", "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35", "python": "3.10.12", "uid": 1003}

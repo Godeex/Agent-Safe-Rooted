@@ -1,0 +1,39 @@
+# ROOTED — reproducible code and formal model
+# =============================================================================
+# Python dependencies
+# -----------------------------------------------------------------------------
+# NONE. Every module under src/ and tests/ uses only the Python standard
+# library (argparse, collections, dataclasses, datetime, hashlib, itertools,
+# json, os, platform, random, subprocess, sys, time, unittest).
+#
+# Requires Python 3.8+ (developed and verified on 3.10.12). No `pip install`
+# step is needed to run the BMC / H2 / H3 checks or the VAL-01..04 suites, or
+# to run the unit tests:
+#
+#     python3 -m unittest discover -s tests -v
+#
+# This file is intentionally free of pinned third-party wheels: there is no
+# package here whose version we would need to lock, so we do not fabricate one.
+#
+# -----------------------------------------------------------------------------
+# External formal checkers (NOT pip packages)
+# -----------------------------------------------------------------------------
+# The H1 machine proof (VAL-05) uses two standalone binaries that are not
+# installable via pip and are NOT bundled in this release (they total ~68 MB):
+#
+#   * TLA+ Standard Tools — TLC 2.19 (rev 5a47802), a ~2.3 MB jar.
+#       Needs a JVM: Java 11+ on PATH.
+#   * Dafny 4.11.0 — self-contained linux-x64 distribution (~65 MB);
+#       bundles its own .NET runtime and Z3, so no extra install beyond unzip.
+#
+# Fetch both (user-space, no sudo) with:
+#
+#     bash INSTALL_checkers.sh
+#
+# which pins the exact builds that produced the recorded outputs and then:
+#
+#     bash formal/run_checkers.sh
+#
+# Dafny/TLC versions are recorded in formal/CHECKSTATUS.json; their captured
+# stdout lives in formal/*.out. The Python-side results are independent of
+# these binaries.

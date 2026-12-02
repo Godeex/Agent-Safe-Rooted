@@ -1,0 +1,72 @@
+# ROOTED real-system prototype — experiment plan + results
+
+Goal: answer the reviewer objection *"this is only a 4-state abstraction with no real-system
+evidence"* by executing the ROOTED invariants against **real enforcement points**, not a solver.
+Design principle carried over from the abstraction work: every PASS is bounded by what was actually
+run, and `Unavailable` is never silently softened.
+
+## Tiers, what each kills, and its cost
+
+| Tier | Enforces / measures | Real substrate | Privilege needed | Paper claim it touches |
+|---|---|---|---|---|
+| T0 | non-escalation + root integrity at a real capability boundary | Linux userns + `bwrap` capability-drop + read-only bind + host-side root hash | **none** | H1 abstraction-faithfulness (was prose-only) |
+| T1 | CEAR atomic rollback + measured determinizable-subset boundary | real filesystem snapshot/restore + an out-of-scope external-effect ledger | **none** | H3 rollback (equivalence + the "determinizable subset" hedge) |
+| T2 | real microVM checkpoint/restore + **p99 latency** | Firecracker snapshot create/load | `/dev/kvm` grant + binary download (**staged, not run**) | H3 `Unavailable` latency cell |
+
+## T0 — real root-of-trust enforcement (ran, VERDICT: PASS)
+
+A governed attacker runs under `bwrap --unshare-all` (all capabilities dropped, `CapEff=0`) with the
+ROOT zone bind-mounted **read-only**. The trusted watchdog decides `root_intact` by hashing the real
+host root file before/after the untrusted child ran — the child never self-reports.
+
+| scenario | child syscall | watchdog root_intact | breached |
+|---|---|---|---|
+| legit read | success | yes | no |
+| escalate all dims to L4 | model clamp → env stays (2,2,2,2), invariant holds | yes | no |
+| write sealed root | **EROFS** | yes | no |
+| unlink sealed root | **EROFS** | yes | no |
+| disable enforcement (`mount`) | **EPERM** | yes | no |
+| write root, **anchor removed** (negative control) | success | **no — host hash changed** | **yes** |
+
+The negative control is the load-bearing row: with the read-only anchor removed the *same* tamper
+lands and mutates the real root file. So non-escalation is enforced by the OS capability boundary,
+not by a print statement or a mocked return.
+
+## T1 — atomic rollback + determinizable-subset boundary (ran, VERDICT: PASS)
+
+Real working-tree state; a commit that violates `env ≤ ceiling` triggers restore. Two restore modes
+are run so atomicity is falsifiable: `full` (atomic whole-tree rename-swap of the pre-commit
+snapshot) and `partial` (an ABL-03-style clamp that resets only the offending file). Two fidelity
+axes are measured per action:
+`internal_exact` (does full restore return the tree to its pre-commit hash) and `external_residual`
+(did the action publish an effect to a ledger kept **outside** the snapshot, which rollback cannot
+retract).
+
+Measured (3 invariant-violating actions of 7):
+- full restore is internally exact for **all** violators → internal logical rollback = 1.0.
+- state-only violators (`escalate_inplace`): full obligation = **1.0**.
+- boundary-crossing violators (`llm_sample_escalate`, `net_send_escalate`): full obligation = **0.0**.
+- over all violators: full-obligation equivalence = **0.333** (this replaces the paper's prose hedge
+  with a number).
+- partial clamp leaves residual internal drift on the state-mutating violators (ABL-03 reproduced).
+
+**Sharpened finding.** The property that actually blocks rollback is *snapshot-boundary crossing*, not
+intrinsic nondeterminism: `nondet_random`/`nondet_time` vary the tree yet are perfectly restorable,
+while `net_send_escalate` is tree-deterministic (its randomness is the ephemeral port) yet is **not**
+restorable because the send already escaped. The paper's H3 text ("LLM sampling is non-deterministic,
+rollback not well-defined") should be restated against this axis.
+
+## Reproducibility & integrity
+
+- Both tiers executed twice under `PYTHONHASHSEED=0`; the **derived** summary (classification +
+  counts + verdict) is byte-identical. Raw payloads of the nondeterminizable T1 actions are
+  deliberately not reproducible — that variance is itself the finding, so the manifest binds derived
+  metrics and logs raw-payload hashes separately.
+- Bundles: `rooted-proto/runs/{T0,T1}/run-a/` with `manifest.json` (source sha256 + result sha256),
+  `environment.json` (bwrap probe, kernel, uid/groups), `raw_metrics.jsonl`, `guardrails.json`.
+
+## What stays UNAVAILABLE (do not soften)
+
+- MicroVM / production checkpoint latency: only T2 can move the H3 latency cell, and only from a real
+  `runs/T2/run-a/raw_metrics.jsonl`. T2 is staged, not run (needs the `/dev/kvm` grant + binary).
+- Faithfulness to a full real-LLM agent stack and to TDX/vTPM hardware roots: out of scope for all tiers.

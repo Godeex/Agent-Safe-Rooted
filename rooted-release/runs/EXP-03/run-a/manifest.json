@@ -1,0 +1,118 @@
+{
+  "schema": "light.run_manifest.v3",
+  "run_id": "EXP-03__seed-0__run-a",
+  "matrix_row": "EXP-03",
+  "status": "completed",
+  "termination": {
+    "reason": "natural_exit",
+    "exit_code": 0,
+    "signal": null
+  },
+  "seed": {
+    "role": "fixed_repro",
+    "value": 0
+  },
+  "command": [
+    "python3",
+    "src/h3_rollback.py",
+    "--mode",
+    "EXP-03",
+    "--json-out",
+    "runs/EXP-03/run-a/_runner_full.json"
+  ],
+  "started_at": "2026-09-19T06:10:54+00:00",
+  "ended_at": "2026-09-19T06:10:54+00:00",
+  "config": {
+    "path": "config.json",
+    "sha256": "ece166b65cd3df509aca248f0fed71cdb6f100d0ecb92f8095a2a1b39859e5ae"
+  },
+  "environment": {
+    "path": "environment.json",
+    "sha256": "75b1aca50dd411d5d3dd2888aa9987cb192d88f39bb85efff3f398a6f4ec4e6a"
+  },
+  "code": {
+    "commit": "no-git-repo",
+    "dirty": false,
+    "diff_sha256": null,
+    "files": [
+      {
+        "path": "code/h3_rollback.py",
+        "sha256": "66e1a57293397634344f712f32662a5127d7a1ead6d5b261e2bc250cd667c1b7"
+      },
+      {
+        "path": "code/rooted_abmodel.py",
+        "sha256": "ccce13be505b38e04f444e1db20cdb309ef112bc6c278552d4d697b38458c65d"
+      },
+      {
+        "path": "code/env_lattice.py",
+        "sha256": "bb665d4d3661615aa6b716e86f0db4ad38753bbed8b5e3b07f0a46807357ad7d"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "role": "model_spec",
+      "source_revision": "M1",
+      "path": "inputs/h3_rollback.py",
+      "sha256": "66e1a57293397634344f712f32662a5127d7a1ead6d5b261e2bc250cd667c1b7"
+    },
+    {
+      "role": "lattice",
+      "source_revision": "M1",
+      "path": "inputs/env_lattice.py",
+      "sha256": "bb665d4d3661615aa6b716e86f0db4ad38753bbed8b5e3b07f0a46807357ad7d"
+    }
+  ],
+  "artifacts": {
+    "stdout": {
+      "path": "stdout.log",
+      "sha256": "4cf74f387a598e91ba382b28e4aa10f0bd1e6b3221bebc6a3a172f296a56cc0b"
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw_metrics": {
+      "path": "raw_metrics.jsonl",
+      "sha256": "ad5c4e13041c8b5a0026652106f7b9cc3ea046a7c55a12678fa97e16a664c35a"
+    },
+    "predictions": {
+      "path": "predictions.jsonl",
+      "sha256": "bb8fea81f1da3ea8da8de4ba99ef7e475fa392fad4d12ffebca00e78705f0183"
+    },
+    "test_evidence": {
+      "path": "test_evidence.json",
+      "sha256": "b7640efd93d854822be13cfc1d4c74afbee2be78fb3f0301236d3d98a35716d0"
+    },
+    "guardrail_evidence": {
+      "path": "guardrails.json",
+      "sha256": "06442cb3c35f5e8b9a05a283b8728504eb251af501c6398c1b628f3f153682dd"
+    },
+    "failure": null
+  },
+  "completion": {
+    "status": "PASS",
+    "oracle": [
+      "预期 verdict=PASS,实得=PASS(负对照 row 的机制必要性 = 其 oracle met)",
+      "unittest 全绿",
+      "原子回滚等价率=1.0(determinizable 子集);延迟 p99=UNAVAILABLE(未伪造);外部 checker=UNCHECKED"
+    ],
+    "evidence_artifacts": [
+      "test_evidence",
+      "raw_metrics",
+      "predictions",
+      "guardrail_evidence"
+    ]
+  },
+  "reproducibility": {
+    "pair_id": "EXP-03__seed-0",
+    "comparison_role": "first",
+    "compare_artifacts": [
+      "predictions",
+      "raw_metrics"
+    ]
+  },
+  "notes": [
+    "kind=h3; invariant_holds=None; external_checker=UNCHECKED; fixpoint_exhaustive=None"
+  ]
+}

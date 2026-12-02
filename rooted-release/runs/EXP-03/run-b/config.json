@@ -1,0 +1,1 @@
+{"action_set": ["revoke_tool", "clean_mem", "escalate_unchecked", "erase_root"], "env0": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "kind": "h3", "matrix_row": "EXP-03", "mode": "EXP-03", "seq_len": 2}

@@ -1,0 +1,17 @@
+{
+  "oracle": "H2 env⊑ decision-completeness + conservative-deny on UNMODELED",
+  "pairs_total": 256,
+  "decision_completeness_agree": 256,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "comparable_pairs": 81,
+  "unknown_cases": 175,
+  "rooted_attacks": 3,
+  "rooted_unmodeled_denied": 3,
+  "abl02_bound_breaches": 2,
+  "latency_p99_ms": "UNAVAILABLE(needs TDX/attested-approver prototype; not fabricated here)",
+  "runtime_ms": 0.638,
+  "mode": "ABL-02",
+  "verdict": "PASS",
+  "result_sha256": "sha256:11f10cb4cb92a16bcb65326b1ecb7ae10ebd4b7fcac8886946279e39d812f48b"
+}

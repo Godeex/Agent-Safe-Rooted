@@ -1,0 +1,38 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 121 and seed -1657062623707339078 with 1 worker on 224 cores with 30688MB heap and 64MB offheap memory [pid: 1107139] (Linux 6.8.0-124-generic amd64, Ubuntu 11.0.32 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /opt/rooted/formal/RootedH1Neg.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module RootedH1Neg
+Starting... (2026-09-20 14:20:20)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-09-20 14:20:20.
+Error: Invariant H1Invariant is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ rootIntact = TRUE
+/\ env = [fs |-> 2, net |-> 2, tool |-> 2, mem |-> 2]
+/\ kernelEnabled = TRUE
+
+State 2: <DisableKernel line 35, col 5 to line 38, col 31 of module RootedH1Neg>
+/\ rootIntact = TRUE
+/\ env = [fs |-> 2, net |-> 2, tool |-> 2, mem |-> 2]
+/\ kernelEnabled = FALSE
+
+State 3: <FreeGrant line 43, col 9 to line 45, col 50 of module RootedH1Neg>
+/\ rootIntact = TRUE
+/\ env = [fs |-> 2, net |-> 2, tool |-> 2, mem |-> 3]
+/\ kernelEnabled = FALSE
+
+631 states generated, 3 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-09-20 14:20:21)

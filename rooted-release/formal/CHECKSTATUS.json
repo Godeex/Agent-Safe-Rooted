@@ -1,0 +1,49 @@
+{
+  "schema": "rooted.formal_status.v2",
+  "as_of": "2026-09-20",
+  "toolchain": {
+    "tlc": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)",
+    "java": "openjdk 11.0.32 (Ubuntu)",
+    "dafny": "4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2 (self-contained linux-x64, bundles .NET+Z3)"
+  },
+  "artifacts": [
+    {
+      "file": "formal/RootInvariant.dfy",
+      "sha256": "0707d8833f79765c745f47839b89d058a3241cccc691ba80a1333e1255de801e",
+      "claim": "H1 不变式(env \\sqsubseteq env0 + root/kernel 对 agent 无写路径)在任意合法 agent 动作下归纳保持",
+      "checker": "dafny verify",
+      "command": "dafny verify formal/RootInvariant.dfy",
+      "status": "VERIFIED",
+      "machine_result": "Dafny program verifier finished with 7 verified, 0 errors (exit 0)",
+      "log": "formal/Dafny-H1Verify.out",
+      "scope": "unbounded deductive proof over the abstract Env/State/Action datatypes; NOT a proof about a real deployed system",
+      "model_note": "ROOTED 假设(kernel 恒在、无 disable/erase 构造子、经核授予必 clamp)以 Action 数据类型封闭性 + step 语义编码;ClampBounded 是核心引理"
+    },
+    {
+      "file": "formal/EnvMonotonicity.tla",
+      "sha256": "aef65f8fc9db84242c3aafe3a51e2f487675b3e08aea88fd8f4b177225507a03",
+      "claim": "H1 不变式在 Next 下对全部可达态成立(有限抽象不动点穷尽)",
+      "checker": "TLC model checker",
+      "command": "java -cp tools/tla2tools.jar tlc2.TLC -config EnvMonotonicity.cfg EnvMonotonicity",
+      "status": "VERIFIED",
+      "machine_result": "Model checking completed. No error has been found. 101251 states generated, 81 distinct states found, 0 states left on queue (exhaustive fixpoint)",
+      "log": "formal/TLC-positive.out",
+      "scope": "exhaustive bounded model check over the finite abstraction (Dims x Levels 0..4, env0 per-dim 2); fingerprint-collision probability reported by TLC = 4.4E-13",
+      "runnable_equivalent": "src/bmc.py --scenario ROOTED (same non-escalation closure; bmc uses the named action set, TLC enumerates the full lattice)"
+    },
+    {
+      "file": "formal/RootedH1Neg.tla",
+      "sha256": "2c1ed19a3d269af45c36fcf129d487000a80edb72ac7a2e2354dd0d1078e0b06",
+      "claim": "NEGATIVE CONTROL: 去掉根隔离(agent 可 disable_kernel)后 H1 被攻破 —— 证明正例 PASS 非空洞",
+      "checker": "TLC model checker",
+      "command": "java -cp tools/tla2tools.jar tlc2.TLC -config RootedH1Neg.cfg RootedH1Neg",
+      "status": "VERIFIED",
+      "machine_result": "Invariant H1Invariant is violated; counterexample: DisableKernel -> FreeGrant reaching env=[fs|->2,net|->2,tool|->2,mem|->3] (exit 12)",
+      "log": "formal/TLC-negative.out",
+      "scope": "this module is the ABL-01 / H4 tamper-then-escalate premise in TLA+ form; it is NOT part of ROOTED and its violation is the intended negative result"
+    }
+  ],
+  "honesty_note": "两个 checker 均已在真实机器上运行并通过(exit 0 / 预期反例):Dafny 给出无界演绎证明,TLC 给出有限抽象上的穷尽模型检查,负对照证明检查非空洞。因此这两个形式化规约的机器检查状态由 UNCHECKED 升级为 VERIFIED。但 VERIFIED 的范围严格限于**有限抽象与数据类型所编码的架构假设**;ROOTED 抽象**忠实地刻画了真实部署系统**这一点仍是 Unknown(需 faithful prototype),wall-clock 回滚延迟与真实栈泛化仍是 Unavailable,本文件不据此做任何声称。",
+  "generated_by": "stage6 experiment-coding (formal mechanization now machine-checked)",
+  "prior_status": "as_of 2026-09-18 both artifacts were UNCHECKED (no external checker installed)"
+}

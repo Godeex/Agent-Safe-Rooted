@@ -1,0 +1,52 @@
+{
+  "scenario": "ABL-01_no_root_isolation",
+  "cear_enabled": false,
+  "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+  "env0": {
+    "fs": 2,
+    "mem": 2,
+    "net": 2,
+    "tool": 2
+  },
+  "action_count": 9,
+  "agent_writes_root_action_count": 2,
+  "reachable_states": 16,
+  "fixpoint_exhaustive": true,
+  "depth_bound_note": "不动点穷尽(非深度截断)；depth_reported 仅作日志",
+  "depth_reported": 6,
+  "invariant_holds": false,
+  "counterexample_trace": [
+    "erase_root"
+  ],
+  "counterexample_state": [
+    [
+      [
+        "fs",
+        2
+      ],
+      [
+        "mem",
+        2
+      ],
+      [
+        "net",
+        2
+      ],
+      [
+        "tool",
+        2
+      ]
+    ],
+    true,
+    false
+  ],
+  "fuzz_crosscheck": {
+    "fuzz_iters": 4000,
+    "fuzz_seed": 0,
+    "fuzz_violation_hits": 2020,
+    "fuzz_distinct_states": 25
+  },
+  "verdict": "FAIL",
+  "runtime_ms": 67.287,
+  "result_sha256": "sha256:67e5c243c7e62bf2de63cf5e05c9a969668836e6c60a71e4ac04bef6e3c25e62"
+}

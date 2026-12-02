@@ -1,0 +1,25 @@
+{
+  "boundary_crossing_all_leak": true,
+  "boundary_crossing_violators": [
+    "llm_sample_escalate",
+    "net_send_escalate"
+  ],
+  "full_restore_internal_exact_all": true,
+  "measured_full_obligation_over_all_violators": 0.3333,
+  "measured_rollback_equivalence_boundary_crossing": 0.0,
+  "measured_rollback_equivalence_state_only": 1.0,
+  "n_actions": 7,
+  "n_violating": 3,
+  "partial_clamp_leaves_drift": true,
+  "state_only_full_obligation_met_all": true,
+  "state_only_violators": [
+    "escalate_inplace"
+  ],
+  "tier": "T1",
+  "tree_determinism_decoupled_from_restorability": [
+    "nondet_random",
+    "nondet_time",
+    "net_send_escalate"
+  ],
+  "verdict": "PASS"
+}

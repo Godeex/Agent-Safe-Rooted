@@ -1,0 +1,1 @@
+{"soundness_coverage_gap": 0, "uncovered_state_classes": 0, "external_checker": "UNCHECKED(no dafny/TLC installed)", "note": "承重=有限抽象不动点穷尽;bmc verdict 与 guardrail 齐备"}

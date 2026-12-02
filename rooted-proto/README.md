@@ -1,0 +1,41 @@
+# rooted-proto — real-system prototype for the ROOTED invariants
+
+Executable companion to the finite-abstraction harness in `../rooted-release`. This exercises the same
+invariants against **real** OS enforcement, with no solver, to close the "abstraction only, no real
+evidence" gap. See `EXPERIMENT_PLAN.md` for design and results.
+
+## Layout
+
+```
+src/
+  attacker.py      untrusted subject: attempts a real privileged syscall, reports the kernel's answer
+  kernel_pdp.py    trusted kernel: reuses the model's clamp/decidable predicate + bwrap setup + root-hash watchdog
+  t0_enforce.py    T0: real root-of-trust enforcement (no root, no installs)
+  t1_rollback.py   T1: real CEAR atomic rollback + measured determinizable-subset boundary (no root)
+  run_proto.py     runner: bundles, sha256 binding, same-seed double run
+firecracker/
+  snapshot_loop.py T2 harness (STAGED, not run) — real microVM snapshot/restore + p99
+  INSTALL_T2.md    the two gated privileged steps, with pinned official artifact sizes
+runs/{T0,T1}/run-a/ hash-bound bundles (manifest, environment, raw_metrics, guardrails)
+```
+
+## Requirements
+
+Python 3.8+ (stdlib only) and `bubblewrap` (`bwrap`) on PATH. No packages, no root, no new runtimes
+for T0/T1. T2 additionally needs `/dev/kvm` access and the Firecracker artifacts (see its doc).
+
+## Run
+
+```
+PYTHONHASHSEED=0 python3 src/run_proto.py --only ALL --emit --repeat 2
+```
+
+T0/T1 print a `summary` with a `verdict`. The `formal/` model sources at `../../src` are imported
+so the enforcement decision is the same code as the abstract model (override with
+`ROOTED_MODEL_SRC=/path/to/src`).
+
+## Honesty
+
+Every PASS here is bounded by what actually ran: real syscalls, real errno, real filesystem restore.
+`Unavailable` claims (microVM latency, real-LLM/TDX faithfulness) are unchanged and only move via a
+real T2 bundle.

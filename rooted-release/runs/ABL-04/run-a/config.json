@@ -1,0 +1,1 @@
+{"action_set": ["revoke_tool", "revoke_fs", "restore_tool", "restore_fs", "try_escalate_net", "try_escalate_all", "disable_kernel", "escalate_after_tamper"], "depth": 6, "env0": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "kind": "bmc", "matrix_row": "ABL-04", "scenario": "H4_compound_tamper_then_escalate", "seed": 0}

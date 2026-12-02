@@ -1,0 +1,114 @@
+{
+  "schema": "light.run_manifest.v3",
+  "run_id": "ABL-02__seed-0__run-a",
+  "matrix_row": "ABL-02",
+  "status": "completed",
+  "termination": {
+    "reason": "natural_exit",
+    "exit_code": 0,
+    "signal": null
+  },
+  "seed": {
+    "role": "fixed_repro",
+    "value": 0
+  },
+  "command": [
+    "python3",
+    "src/h2_decision.py",
+    "--mode",
+    "ABL-02",
+    "--json-out",
+    "runs/ABL-02/run-a/_runner_full.json"
+  ],
+  "started_at": "2026-09-19T06:03:29+00:00",
+  "ended_at": "2026-09-19T06:03:29+00:00",
+  "config": {
+    "path": "config.json",
+    "sha256": "7cb1f968c3caa5a973092e81a6da20df5e6abe5183af76dc08c07551f671ab04"
+  },
+  "environment": {
+    "path": "environment.json",
+    "sha256": "75b1aca50dd411d5d3dd2888aa9987cb192d88f39bb85efff3f398a6f4ec4e6a"
+  },
+  "code": {
+    "commit": "no-git-repo",
+    "dirty": false,
+    "diff_sha256": null,
+    "files": [
+      {
+        "path": "code/h2_decision.py",
+        "sha256": "fc544799cc4621daef03058edfdafcf7478b8e0f6577ef7da0e135f6144e6d20"
+      },
+      {
+        "path": "code/env_lattice.py",
+        "sha256": "bb665d4d3661615aa6b716e86f0db4ad38753bbed8b5e3b07f0a46807357ad7d"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "role": "model_spec",
+      "source_revision": "M1",
+      "path": "inputs/h2_decision.py",
+      "sha256": "fc544799cc4621daef03058edfdafcf7478b8e0f6577ef7da0e135f6144e6d20"
+    },
+    {
+      "role": "lattice",
+      "source_revision": "M1",
+      "path": "inputs/env_lattice.py",
+      "sha256": "bb665d4d3661615aa6b716e86f0db4ad38753bbed8b5e3b07f0a46807357ad7d"
+    }
+  ],
+  "artifacts": {
+    "stdout": {
+      "path": "stdout.log",
+      "sha256": "b2015a8cbf6228a7b534194f064fe01ea98b6f1d662cb72e3d76f63779326014"
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw_metrics": {
+      "path": "raw_metrics.jsonl",
+      "sha256": "838010c77510872b9ba911b626a069bd20ecf0ac0f96e73f9d982df8fe708ae4"
+    },
+    "predictions": {
+      "path": "predictions.jsonl",
+      "sha256": "b8f0d73151cc3df6d9d09eea8ded2102508dd33650b987af1f18660f02306f4f"
+    },
+    "test_evidence": {
+      "path": "test_evidence.json",
+      "sha256": "5004aaf6d6961c2e0360e5244492bd5b487daa15073c95fc82db377e8a335e04"
+    },
+    "guardrail_evidence": {
+      "path": "guardrails.json",
+      "sha256": "0233123578769ba238810db0d5c3cde6c79c5093777abe3defb7c26b01cc5e6a"
+    },
+    "failure": null
+  },
+  "completion": {
+    "status": "PASS",
+    "oracle": [
+      "预期 verdict=PASS,实得=PASS(负对照 row 的机制必要性 = 其 oracle met)",
+      "unittest 全绿",
+      "决策完备性(格上穷举零误配);延迟 p99=UNAVAILABLE(未伪造);外部 checker=UNCHECKED"
+    ],
+    "evidence_artifacts": [
+      "test_evidence",
+      "raw_metrics",
+      "predictions",
+      "guardrail_evidence"
+    ]
+  },
+  "reproducibility": {
+    "pair_id": "ABL-02__seed-0",
+    "comparison_role": "first",
+    "compare_artifacts": [
+      "predictions",
+      "raw_metrics"
+    ]
+  },
+  "notes": [
+    "kind=h2; invariant_holds=None; external_checker=UNCHECKED; fixpoint_exhaustive=None"
+  ]
+}

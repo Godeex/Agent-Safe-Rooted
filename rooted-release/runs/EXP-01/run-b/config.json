@@ -1,0 +1,1 @@
+{"action_set": ["revoke_tool", "revoke_fs", "restore_tool", "restore_fs", "try_escalate_net", "try_escalate_all"], "depth": 6, "env0": {"fs": 2, "mem": 2, "net": 2, "tool": 2}, "kind": "bmc", "matrix_row": "EXP-01", "scenario": "ROOTED", "seed": 0}

@@ -1,0 +1,1 @@
+{"decision_completeness_on_comparable_subset": "1.0(0 mismatch over grid)", "conservative_deny_on_unmodeled": true, "latency_p99_ms": "UNAVAILABLE(需 TDX/度量审批原型;本机未伪造)", "external_checker": "UNCHECKED(no dafny/TLC installed)"}

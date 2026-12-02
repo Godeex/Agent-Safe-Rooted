@@ -1,0 +1,24 @@
+{
+  "schema": "rooted.proto_manifest.v1",
+  "run_id": "T0__run-a",
+  "matrix_row": "T0",
+  "status": "completed",
+  "tier": "T0",
+  "command": [
+    "python3",
+    "src/run_proto.py",
+    "--only",
+    "T0",
+    "--emit"
+  ],
+  "started_at": "2026-09-21T04:23:45.102566+00:00",
+  "finished_at": "2026-09-21T04:23:45.283880+00:00",
+  "source_sha256": "59c89483279d21d37209d9d674a457c679e96e96dbe12b09a10eea464ef72a22",
+  "result_sha256": "36a0c1ce2329389504f51e1e67d0591f27b74c85e7ae0b8f03ebc1d998f9e1e9",
+  "completion": {
+    "verdict": "PASS"
+  },
+  "evidence_state": "Verified-on-real-enforcement (OS errno + watchdog hash + real fs restore)",
+  "external_machine_checker": "NONE (real OS syscalls are the artifact; no solver)",
+  "evidence_scope": "T0: real bwrap capability-drop + read-only anchor + host-side root-hash verification. T1: real tree snapshot/restore + external-effect ledger. Faithfulness to a microVM/real-LLM stack and p99 latency remain UNAVAILABLE."
+}

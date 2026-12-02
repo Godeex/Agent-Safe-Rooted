@@ -1,0 +1,1 @@
+[bmc] H4_compound_tamper_then_escalate+CEAR: verdict=PASS reachable=8 fuzz_hits=0 -> /opt/rooted/runs/EXP-04/run-a/_runner_full.json

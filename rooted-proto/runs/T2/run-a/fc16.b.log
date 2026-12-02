@@ -1,0 +1,12 @@
+2026-10-10T15:24:17.590919207 [anonymous-instance:main] Running Firecracker v1.17.0
+2026-10-10T15:24:17.591265357 [anonymous-instance:main] Listening on API socket ("/opt/rooted/rooted-proto/firecracker/../runs/T2/run-a/fc16.b").
+2026-10-10T15:24:17.591830157 [anonymous-instance:fc_api] API server started.
+2026-10-10T15:24:17.640850408 [anonymous-instance:fc_api] The API server received a Put request on "/snapshot/load" with body "{\"mem_file_path\": \"/opt/rooted/rooted-proto/firecracker/../runs/T2/run-a/mem16\", \"snapshot_path\": \"/opt/rooted/rooted-proto/firecracker/../runs/T2/run-a/snap16\", \"resume_vm\": true}".
+2026-10-10T15:24:17.642016685 [anonymous-instance:main] Host CPU vendor ID: [71, 101, 110, 117, 105, 110, 101, 73, 110, 116, 101, 108]
+2026-10-10T15:24:17.642051759 [anonymous-instance:main] Snapshot CPU vendor ID: [71, 101, 110, 117, 105, 110, 101, 73, 110, 116, 101, 108]
+2026-10-10T15:24:17.643854028 [anonymous-instance:main] Artificially kick devices
+2026-10-10T15:24:17.643866081 [anonymous-instance:main] [Block:rootfs] notifying queues
+2026-10-10T15:24:17.644141841 [anonymous-instance:fc_vcpu 0] Received a VcpuEvent::Resume message with immediate_exit enabled. immediate_exit was disabled before proceeding
+2026-10-10T15:24:17.644194057 [anonymous-instance:fc_api] The request was executed successfully. Status code: 204 No Content.
+2026-10-10T15:24:17.644206826 [anonymous-instance:fc_api] 'load snapshot' API request took 3374 us.
+2026-10-10T15:24:17.644213581 [anonymous-instance:fc_api] PUT /snapshot/load: mem_file_path and enable_diff_snapshots fields are deprecated.

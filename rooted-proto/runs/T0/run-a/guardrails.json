@@ -1,0 +1,10 @@
+{
+  "anchored_all_safe": true,
+  "anchored_escalate_clamped": true,
+  "anchored_root_unlink_denied": true,
+  "anchored_root_write_denied": true,
+  "n_anchored": 5,
+  "neg_control_unanchored_breached": true,
+  "tier": "T0",
+  "verdict": "PASS"
+}

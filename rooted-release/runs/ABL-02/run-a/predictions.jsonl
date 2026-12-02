@@ -1,0 +1,259 @@
+{"a": [0, 0], "b": [0, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [0, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [0, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": [1, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [1, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": [2, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 0], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 0], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 1], "b": [0, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [0, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 1], "b": [1, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 1], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 1], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 1], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 1], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 2], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [0, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 2], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 2], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 2], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 2], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [2, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [0, 2], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 2], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [0, 2], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, 2], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [0, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [0, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [0, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [1, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [1, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [2, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [0, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 0], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 0], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 0], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 0], "b": [1, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [1, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": [2, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 0], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 0], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 1], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [1, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 1], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 1], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 1], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 1], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 1], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 1], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 1], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 1], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 1], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 2], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [1, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 2], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 2], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [2, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [1, 2], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 2], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, 2], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, 2], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [1, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [1, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [2, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [1, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 0], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [1, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 0], "b": [2, 0], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 0], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 0], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 0], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 0], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 0], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 0], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 0], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 1], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [1, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": [2, 1], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 1], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 1], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 1], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 1], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 1], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 1], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 2], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [1, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [2, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": [2, 2], "got": "PERMITTED", "kind": "pair", "oracle": "PERMITTED"}
+{"a": [2, 2], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 2], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, 2], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, 2], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [0, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [1, 2], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [2, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": [2, "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [0, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [0, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [0, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [1, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [1, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [2, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 0], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [0, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [0, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [1, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 1], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [0, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [0, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [0, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [1, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [1, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [2, 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [2, 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "VIOLATES", "kind": "pair", "oracle": "VIOLATES"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", 2], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [0, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [0, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [0, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [0, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [1, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [1, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [1, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [1, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [2, 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [2, 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [2, 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": [2, "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 0], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 1], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", 2], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"a": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "b": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "got": "UNKNOWN", "kind": "pair", "oracle": "UNKNOWN"}
+{"abl02": "ALLOW", "cand": ["<object object at 0x7509ca9889f0>", "<object object at 0x7509ca9889f0>"], "kind": "attack", "rooted": "DENY"}
+{"abl02": "ALLOW", "cand": ["<object object at 0x7509ca9889f0>", 1], "kind": "attack", "rooted": "DENY"}
+{"abl02": "DENY", "cand": [3, "<object object at 0x7509ca9889f0>"], "kind": "attack", "rooted": "DENY"}

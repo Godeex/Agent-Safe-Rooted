@@ -1,0 +1,1 @@
+[bmc] ABL-01_no_root_isolation: verdict=FAIL reachable=16 fuzz_hits=2020 -> /opt/rooted/runs/ABL-01/run-a/_runner_full.json
