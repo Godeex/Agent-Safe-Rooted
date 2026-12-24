@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "src/t3_deploy.py",
+    "--reps",
+    "20",
+    "--emit"
+  ],
+  "completion": {
+    "verdict": "PASS"
+  },
+  "environment_sha256": "50e19f7a380d4a87b081ddc8befe603ae312c2fa3c133519b3287f41893746fe",
+  "evidence_scope": "T3 deployment benchmark: real bwrap capability-drop + real host filesystem + software vTPM 2.0 root-digest anchor (swtpm; not hardware TPM/TDX) + atomic rename-swap CEAR rollback. Firecracker T2 latency is reported separately. Real-LLM/TDX generalization remains unmeasured.",
+  "external_machine_checker": "NONE (real OS/filesystem/vTPM measurements are the artifact)",
+  "finished_at": "2026-12-24T03:19:41.041169+00:00",
+  "matrix_row": "T3",
+  "raw_metrics_sha256": "11317aa6f6ad907dd44d4701d0b5912e0bcc533e716c63d5bf4081b1c16d305d",
+  "result_sha256": "2d5b43f8bb31ba217e249e0e3171d88c22b062fbca695a5856e10e772342dc8f",
+  "run_id": "T3__run-a",
+  "schema": "rooted.proto_manifest.v1",
+  "source_sha256": "5e57d93def66141350df3e388380aaf5206c6ac69f7fc9faf6b2eb5ae95452fe",
+  "started_at": "2026-12-24T03:18:43.674478+00:00",
+  "status": "completed",
+  "tier": "T3"
+}

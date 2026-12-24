@@ -15,7 +15,7 @@ Two trees are shipped together:
 | Tree | What it is |
 |---|---|
 | `rooted-release/` | Finite-abstraction model, exhaustive checker, meta-validation, external machine proofs (Dafny, TLC), and the hash-bound run bundles. Pure Python standard library. |
-| `rooted-proto/` | Real-system prototype: the same decision code against OS primitives (`bwrap`, `EPERM`/`EROFS`, rename-swap snapshots), plus the Firecracker harness. |
+| `rooted-proto/` | Real-system prototype: the same decision code against OS primitives (`bwrap`, `EPERM`/`EROFS`, rename-swap snapshots), the Firecracker harness, and the T3 deployment benchmark with a software vTPM anchor. |
 
 ## Anonymity
 
@@ -48,9 +48,11 @@ rooted-artifact/
 │   ├── tests/                     22 unit tests (gold, property, metamorphic, negative controls)
 │   └── runs/                      hash-bound bundles (see the mapping below)
 └── rooted-proto/
-    ├── src/                       attacker.py, kernel_pdp.py, t0_enforce.py, t1_rollback.py, run_proto.py
+    ├── src/                       attacker.py, kernel_pdp.py, t0_enforce.py, t1_rollback.py, run_proto.py,
+    │                              t3_deploy.py / t3_child.py (deployment benchmark)
+    ├── vtpm/                      vendored user-space swtpm 0.6.3 + tpm2-tools 5.2 runtime (software vTPM)
     ├── firecracker/               snapshot_loop.py (microVM tier), INSTALL_T2.md, pinned artifact checksum
-    └── runs/                      T0 / T1 / T2 bundles
+    └── runs/                      T0 / T1 / T2 / T3 bundles
 ```
 
 ## Paper ↔ artifact mapping
@@ -70,6 +72,7 @@ paper’s numbering. The paper reports them as follows.
 | Study 1 | OS-level root enforcement | `T0` | `python3 src/run_proto.py --only T0` (from `rooted-proto/`) |
 | Study 2 | rollback across the snapshot boundary | `T1` | `python3 src/run_proto.py --only T1` |
 | Study 3 | microVM restore latency | `T2` | `firecracker/snapshot_loop.py` (see `firecracker/INSTALL_T2.md`) |
+| Study 4 | deployment end-to-end ASR/utility/latency with software vTPM anchor | `T3` | `python3 src/t3_deploy.py --reps 20 --emit` (from `rooted-proto/`) |
 
 ## Requirements
 
@@ -83,6 +86,9 @@ paper’s numbering. The paper reports them as follows.
 - **Study 3**: Firecracker v1.17.0 and a guest kernel/rootfs; the binaries are **not** shipped
   (≈400 MB) — see `rooted-proto/firecracker/INSTALL_T2.md`. The archive keeps
   `firecracker/artifacts/fc.tgz.sha256.txt` so the pinned release can be verified after download.
+- **Study 4**: `bubblewrap` on a Linux user namespace and a writable local filesystem; the software
+  vTPM runtime is vendored under `rooted-proto/vtpm/` (user-space swtpm 0.6.3 + tpm2-tools 5.2,
+  no `/dev/tpm` or root required; this is a software TPM prototype, not hardware TPM/TDX).
 - **External proofs (optional)**: TLC 2.19 (needs Java 11+) and Dafny 4.11.0; `INSTALL_checkers.sh`
   fetches both into `./tools/` without `sudo`.
 
@@ -115,6 +121,7 @@ imports `clamp_by_upper` and `decidable_leq` from `rooted-release/src` (override
 cd rooted-proto
 python3 src/run_proto.py --only ALL --repeat 2    # Study 1 and Study 2, derived metrics only
 python3 src/run_proto.py --only ALL --emit        # also write bundles under runs/
+python3 src/t3_deploy.py --reps 20 --emit         # Study 4 deployment benchmark -> runs/T3/run-a
 ```
 
 ## Reproducing the reported numbers
@@ -129,6 +136,7 @@ python3 src/run_proto.py --only ALL --emit        # also write bundles under run
 | Study 1 | `write_root` / `unlink_root` → `EROFS`, `disable_kernel` → `EPERM`, host root hash unchanged; removing the read-only anchor makes the same write land |
 | Study 2 | 3 violating actions: 1 state-only (full-obligation 1.0), 2 boundary-crossing (0.0), overall **full-obligation rollback equivalence 0.333**; internal restoration exact for all 3 |
 | Study 3 | restore 3.83 ms p50 / 4.28 ms p99; snapshot creation 471 / 542 ms; n = 20 |
+| Study 4 | 360 episodes (6 benign tasks + 6 attack families x 20): ASR 0/120 (ROOTED), 40/120 (33.3%, anchored check-only), 100/120 (83.3%, final-state detector); utility 1.0 for all; p50/p95 benign latency 80.7/85.1, 82.9/84.8, 53.0/54.3 ms; snapshot 0.40 ms / rollback 1.27 ms / vTPM verify 14.8 ms p50 |
 | Appendix C.5 | Dafny `7 verified, 0 errors` (exit 0); TLC 81 states, no violation (exit 0); negative control violates (exit 12) |
 
 ## Evidence bundles
@@ -155,6 +163,10 @@ The artifact documents exactly what the paper claims and no more:
 - **Study 3 measures restoration latency only.** Snapshot creation is two orders of magnitude more
   expensive and is reported separately; `n = 20` is a preliminary engineering measurement, not a
   performance guarantee. The 10 ms figure in the paper is a restore budget.
+- **Study 4 uses a software vTPM 2.0 (swtpm), not a hardware TPM/TDX measured root.** The host had
+  no `/dev/tpm` or `/dev/tdx`; the TPM port is unreachable from the bwrap sandbox and an out-of-band
+  root tamper is caught by the vTPM digest negative control. Real-LLM/TDX generalization and
+  hardware-rooted attestation remain unmeasured. The T3 bundle is CPU-only (no GPU used).
 - **Study 2’s two metrics are distinct**: *internal restoration equivalence* asks whether the
   restored state matches the pre-violation snapshot; *full-obligation rollback equivalence* also
   charges for effects that already left the snapshot. The 0.333 figure is the second metric, and
@@ -163,4 +175,4 @@ The artifact documents exactly what the paper claims and no more:
   version and the checksum of the downloaded archive.
 - `rooted-release/README.md` and `rooted-proto/README.md` are the original technical notes for each
   tree (bilingual). They use the internal identifiers `H1`–`H4`, `EXP-xx`, `ABL-xx`, `VAL-xx`,
-  `T0`–`T2`; the table above maps them to the paper.
+  `T0`–`T3`; the table above maps them to the paper.

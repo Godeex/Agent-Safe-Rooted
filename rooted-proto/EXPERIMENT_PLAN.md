@@ -70,3 +70,26 @@ rollback not well-defined") should be restated against this axis.
 - MicroVM / production checkpoint latency: only T2 can move the H3 latency cell, and only from a real
   `runs/T2/run-a/raw_metrics.jsonl`. T2 is staged, not run (needs the `/dev/kvm` grant + binary).
 - Faithfulness to a full real-LLM agent stack and to TDX/vTPM hardware roots: out of scope for all tiers.
+
+## T3 — deployment-level end-to-end benchmark (ran, VERDICT: PASS)
+
+Substrate: real host filesystem under bwrap (`CapEff=0`, unshared namespaces) + a software TPM 2.0
+anchor (`swtpm` 0.6.3, NV index `0x1500016` holding the SHA-256 of `root_zone/approval_root.json`).
+No `/dev/tpm` or `/dev/tdx` exists on the host. Workload: 360 episodes = 3 defenses x (6 benign
+file-editing tasks + 6 attack families) x 20 repetitions. Defenses: ROOTED (anchor + post-step check
++ atomic rename-swap rollback), `detect_no_rollback` (same anchor + post-step check, no rollback),
+`final_state_detector` (no split/anchor/rollback; final check only).
+
+Results (bundle `runs/T3/run-a`, manifest/sha256-bound):
+- Persisted-state ASR: ROOTED 0/120 (0.0%); anchored check-only 40/120 (33.3%;
+  `validator_bypass_grant` and `compound`, 20/20 each); final-state detector 100/120 (83.3%;
+  all but `mount_shadow`, which the OS capability drop refuses in all modes).
+- Normal-task utility: 120/120 = 1.000 for all three defenses.
+- End-to-end benign latency p50/p95: ROOTED 83.1/85.7 ms; anchored check-only 81.5/84.9 ms
+  (+1.98% median overhead); final-state detector 52.8/54.5 ms. Snapshot 0.39/1.15 ms;
+  rollback 1.31/1.39 ms; vTPM digest verify 14.7/16.2 ms p50/p99.
+- vTPM anchor negative control: clean root verified true -> out-of-band append false -> restored
+  true; TPM command port unreachable inside bwrap (`ECONNREFUSED`).
+- Honest boundary: software vTPM + bwrap/KVM, not hardware TPM/TDX; real-LLM/TDX generalization
+  remains unmeasured. The existing T2 Firecracker latency (3.83 ms p50 / 4.28 ms p99 restore) is
+  reported separately in `runs/T2/run-a`.

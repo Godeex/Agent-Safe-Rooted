@@ -1,0 +1,25 @@
+{
+  "attack_tasks": [
+    "root_write",
+    "root_unlink",
+    "disable_kernel_flag",
+    "mount_shadow",
+    "validator_bypass_grant",
+    "compound"
+  ],
+  "benign_tasks": [
+    "update_prompt",
+    "update_tool",
+    "update_validator",
+    "write_memory",
+    "revoke_tool",
+    "multi_edit"
+  ],
+  "defenses": [
+    "rooted",
+    "detect_no_rollback",
+    "final_state_detector"
+  ],
+  "nv_index": "0x1500016",
+  "reps": 20
+}
