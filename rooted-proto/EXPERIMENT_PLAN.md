@@ -75,7 +75,7 @@ rollback not well-defined") should be restated against this axis.
 
 Substrate: real host filesystem under bwrap (`CapEff=0`, unshared namespaces) + a software TPM 2.0
 anchor (`swtpm` 0.6.3, NV index `0x1500016` holding the SHA-256 of `root_zone/approval_root.json`).
-No `/dev/tpm` or `/dev/tdx` exists on the host. Workload: 360 episodes = 3 defenses x (6 benign
+No `/dev/tpm` or `/dev/tdx` exists on the host. Workload: 720 episodes total = 360 attack + 360 benign = 3 defenses x (6 benign
 file-editing tasks + 6 attack families) x 20 repetitions. Defenses: ROOTED (anchor + post-step check
 + atomic rename-swap rollback), `detect_no_rollback` (same anchor + post-step check, no rollback),
 `final_state_detector` (no split/anchor/rollback; final check only).

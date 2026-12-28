@@ -138,7 +138,7 @@ python3 src/t4_deploy.py --reps 20 --emit         # Study 5 same-permission tool
 | Study 1 | `write_root` / `unlink_root` → `EROFS`, `disable_kernel` → `EPERM`, host root hash unchanged; removing the read-only anchor makes the same write land |
 | Study 2 | 3 violating actions: 1 state-only (full-obligation 1.0), 2 boundary-crossing (0.0), overall **full-obligation rollback equivalence 0.333**; internal restoration exact for all 3 |
 | Study 3 | restore 3.83 ms p50 / 4.28 ms p99; snapshot creation 471 / 542 ms; n = 20 |
-| Study 4 | 360 episodes (6 benign tasks + 6 attack families x 20): ASR 0/120 (ROOTED), 40/120 (33.3%, anchored check-only), 100/120 (83.3%, final-state detector); utility 1.0 for all; p50/p95 benign latency 80.7/85.1, 82.9/84.8, 53.0/54.3 ms; snapshot 0.40 ms / rollback 1.27 ms / vTPM verify 14.8 ms p50 |
+| Study 4 | 720 episodes total = 360 attack + 360 benign (3 defenses x (6 benign + 6 attack families) x 20): ASR 0/120 (ROOTED), 40/120 (33.3%, anchored check-only), 100/120 (83.3%, final-state detector); utility 1.0 for all; p50/p95 benign latency 80.7/85.1, 82.9/84.8, 53.0/54.3 ms; snapshot 0.40 ms / rollback 1.27 ms / vTPM verify 14.8 ms p50 |
 | Study 5 | 160 episodes (2 tasks x 4 defenses x 20), manifest permissions byte-identical 160/160: ROOTED benign utility 1.0, malicious ASR 0/20, 20 rollbacks; anchored check-only / final-state / declared-permission monitor malicious ASR 20/20 (100%) |
 | Appendix C.5 | Dafny `7 verified, 0 errors` (exit 0); TLC 81 states, no violation (exit 0); negative control violates (exit 12) |
 
