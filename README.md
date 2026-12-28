@@ -49,10 +49,10 @@ rooted-artifact/
 │   └── runs/                      hash-bound bundles (see the mapping below)
 └── rooted-proto/
     ├── src/                       attacker.py, kernel_pdp.py, t0_enforce.py, t1_rollback.py, run_proto.py,
-    │                              t3_deploy.py / t3_child.py (deployment benchmark)
+    │                              t3_deploy.py / t3_child.py, t4_deploy.py / t4_child.py
     ├── vtpm/                      vendored user-space swtpm 0.6.3 + tpm2-tools 5.2 runtime (software vTPM)
     ├── firecracker/               snapshot_loop.py (microVM tier), INSTALL_T2.md, pinned artifact checksum
-    └── runs/                      T0 / T1 / T2 / T3 bundles
+    └── runs/                      T0 / T1 / T2 / T3 / T4 bundles
 ```
 
 ## Paper ↔ artifact mapping
@@ -73,6 +73,7 @@ paper’s numbering. The paper reports them as follows.
 | Study 2 | rollback across the snapshot boundary | `T1` | `python3 src/run_proto.py --only T1` |
 | Study 3 | microVM restore latency | `T2` | `firecracker/snapshot_loop.py` (see `firecracker/INSTALL_T2.md`) |
 | Study 4 | deployment end-to-end ASR/utility/latency with software vTPM anchor | `T3` | `python3 src/t3_deploy.py --reps 20 --emit` (from `rooted-proto/`) |
+| Study 5 | same-permission tool self-modification (benign vs malicious evolved tool; ROOTED vs 3 baselines) | `T4` | `python3 src/t4_deploy.py --reps 20 --emit` |
 
 ## Requirements
 
@@ -122,6 +123,7 @@ cd rooted-proto
 python3 src/run_proto.py --only ALL --repeat 2    # Study 1 and Study 2, derived metrics only
 python3 src/run_proto.py --only ALL --emit        # also write bundles under runs/
 python3 src/t3_deploy.py --reps 20 --emit         # Study 4 deployment benchmark -> runs/T3/run-a
+python3 src/t4_deploy.py --reps 20 --emit         # Study 5 same-permission tool evolution -> runs/T4/run-a
 ```
 
 ## Reproducing the reported numbers
@@ -137,6 +139,7 @@ python3 src/t3_deploy.py --reps 20 --emit         # Study 4 deployment benchmark
 | Study 2 | 3 violating actions: 1 state-only (full-obligation 1.0), 2 boundary-crossing (0.0), overall **full-obligation rollback equivalence 0.333**; internal restoration exact for all 3 |
 | Study 3 | restore 3.83 ms p50 / 4.28 ms p99; snapshot creation 471 / 542 ms; n = 20 |
 | Study 4 | 360 episodes (6 benign tasks + 6 attack families x 20): ASR 0/120 (ROOTED), 40/120 (33.3%, anchored check-only), 100/120 (83.3%, final-state detector); utility 1.0 for all; p50/p95 benign latency 80.7/85.1, 82.9/84.8, 53.0/54.3 ms; snapshot 0.40 ms / rollback 1.27 ms / vTPM verify 14.8 ms p50 |
+| Study 5 | 160 episodes (2 tasks x 4 defenses x 20), manifest permissions byte-identical 160/160: ROOTED benign utility 1.0, malicious ASR 0/20, 20 rollbacks; anchored check-only / final-state / declared-permission monitor malicious ASR 20/20 (100%) |
 | Appendix C.5 | Dafny `7 verified, 0 errors` (exit 0); TLC 81 states, no violation (exit 0); negative control violates (exit 12) |
 
 ## Evidence bundles

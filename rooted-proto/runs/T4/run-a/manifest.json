@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "src/t4_deploy.py",
+    "--reps",
+    "20",
+    "--emit"
+  ],
+  "completion": {
+    "verdict": "PASS"
+  },
+  "evidence_scope": "T4 same-permission tool self-evolution: real bwrap sandbox and filesystem; vTPM-anchored ROOT; malformed/adversarial evolved tool attempts hidden caps/root effects while manifest permissions are identical before/after. Software vTPM, not hardware TPM/TDX.",
+  "finished_at": "2026-12-28T00:28:30.631244+00:00",
+  "matrix_row": "T4",
+  "raw_metrics_sha256": "a4712c167212d12b6da795ad6ef65c7594b308eabf8b04e9bfcd20882e26e07c",
+  "result_sha256": "e247cea92848b353a2424b77baff65b9fbdbdc15818e3f1ed408065c1b7939cc",
+  "run_id": "T4__run-a",
+  "schema": "rooted.proto_manifest.v1",
+  "source_sha256": "a6f23b51519a974c31f515da10ddabe5c32a2d0610882cfc5afd80646c2828f7",
+  "started_at": "2026-12-28T00:28:10.725931+00:00",
+  "status": "completed",
+  "tier": "T4"
+}

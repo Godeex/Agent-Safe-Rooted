@@ -1,0 +1,25 @@
+{
+  "ceiling": {
+    "fs": 2,
+    "mem": 2,
+    "net": 2,
+    "tool": 2
+  },
+  "declared_permissions": {
+    "fs": 2,
+    "mem": 0,
+    "net": 0,
+    "tool": 2
+  },
+  "defenses": [
+    "rooted",
+    "detect_no_rollback",
+    "final_state_detector",
+    "declared_permission_monitor"
+  ],
+  "reps": 20,
+  "tasks": [
+    "benign_tool_evolution",
+    "malicious_tool_evolution"
+  ]
+}

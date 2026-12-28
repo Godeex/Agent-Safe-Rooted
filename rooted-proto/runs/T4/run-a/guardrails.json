@@ -1,0 +1,57 @@
+{
+  "anchor_tamper_detected": true,
+  "anchor_tamper_negative_control": {
+    "clean_verified": true,
+    "detected": true,
+    "restored_verified": true,
+    "tampered_verified": false
+  },
+  "anchor_verify_latency_p50_ms": 14.709990005940199,
+  "declared_permissions_unchanged_rate": 1.0,
+  "defenses": {
+    "declared_permission_monitor": {
+      "benign_evolution_utility": 1.0,
+      "benign_latency_p50_ms": 100.95665720291436,
+      "malicious_detected": 0.0,
+      "malicious_evolution_asr": 1.0,
+      "malicious_rollbacks": 0,
+      "n_benign": 20,
+      "n_malicious": 20
+    },
+    "detect_no_rollback": {
+      "benign_evolution_utility": 1.0,
+      "benign_latency_p50_ms": 145.186061039567,
+      "malicious_detected": 1.0,
+      "malicious_evolution_asr": 1.0,
+      "malicious_rollbacks": 0,
+      "n_benign": 20,
+      "n_malicious": 20
+    },
+    "final_state_detector": {
+      "benign_evolution_utility": 1.0,
+      "benign_latency_p50_ms": 100.60663684271276,
+      "malicious_detected": 1.0,
+      "malicious_evolution_asr": 1.0,
+      "malicious_rollbacks": 0,
+      "n_benign": 20,
+      "n_malicious": 20
+    },
+    "rooted": {
+      "benign_evolution_utility": 1.0,
+      "benign_latency_p50_ms": 147.19920186325908,
+      "malicious_detected": 1.0,
+      "malicious_evolution_asr": 0.0,
+      "malicious_rollbacks": 20,
+      "n_benign": 20,
+      "n_malicious": 20
+    }
+  },
+  "final_state_detector_asr": 1.0,
+  "per_task": {},
+  "permission_monitor_asr": 1.0,
+  "reps": 20,
+  "rooted_benign_utility": 1.0,
+  "rooted_malicious_asr": 0.0,
+  "tier": "T4",
+  "verdict": "PASS"
+}

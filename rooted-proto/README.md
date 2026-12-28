@@ -17,8 +17,9 @@ firecracker/
   snapshot_loop.py T2 harness (ran under authorized setup) — real microVM snapshot/restore + p99
   INSTALL_T2.md    the two gated privileged steps, with pinned official artifact sizes
 t3_deploy.py / t3_child.py  T3 deployment benchmark: real bwrap + real filesystem + software vTPM
+t4_deploy.py / t4_child.py  T4 same-permission tool self-evolution benchmark
 vtpm/            user-space swtpm 0.6.3 + tpm2-tools 5.2 runtime for the vTPM anchor
-runs/{T0,T1,T2,T3}/run-a/ hash-bound bundles (manifest, environment, raw_metrics, guardrails)
+runs/{T0,T1,T2,T3,T4}/run-a/ hash-bound bundles (manifest, environment, raw_metrics, guardrails)
 ```
 
 ## Requirements
@@ -33,6 +34,9 @@ PYTHONHASHSEED=0 python3 src/run_proto.py --only ALL --emit --repeat 2
 
 # T3 deployment benchmark (software vTPM anchor + bwrap + real filesystem; CPU only)
 PYTHONHASHSEED=0 python3 src/t3_deploy.py --reps 20 --emit
+
+# T4 same-permission tool self-evolution (software vTPM anchor + bwrap + real filesystem)
+PYTHONHASHSEED=0 python3 src/t4_deploy.py --reps 20 --emit
 ```
 
 T0/T1 print a `summary` with a `verdict`. The `formal/` model sources at `../../src` are imported

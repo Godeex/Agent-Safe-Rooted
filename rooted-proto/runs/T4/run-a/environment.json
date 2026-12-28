@@ -1,0 +1,36 @@
+{
+  "firecracker_t2_reference": {
+    "bundle": "rooted-proto/runs/T2/run-a",
+    "load_ms_p50": 3.8325860077748075,
+    "load_ms_p99": 4.280963999917731
+  },
+  "gpu_policy": "no GPU used; offline GPU 0000:27:00.0 excluded",
+  "gpu_used": false,
+  "host": {
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "nproc": 224,
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.13.2",
+    "uid": 1003
+  },
+  "sandbox": {
+    "bwrap": "/usr/bin/bwrap",
+    "bwrap_probe": {
+      "returncode": 0,
+      "stdout": "ok"
+    }
+  },
+  "vtpm": {
+    "kind": "software TPM 2.0 (swtpm 0.6.3, user-space, no /dev/tpm device)",
+    "nv_index": "0x1500016",
+    "sealed_root_digest_sha256": "5485ff9abcc17ac481ce19bb241a5ab219e32e7d5b4684922149fd8649752daa",
+    "tdx_device": false,
+    "tpm_device": false,
+    "versions": {
+      "bwrap": "bubblewrap 0.6.1",
+      "swtpm": "TPM emulator version 0.6.3, Copyright (c) 2014-2021 IBM Corp.",
+      "tpm2": "tool=\"rooted-proto/vtpm/bin/tpm2_getcap\" version=\"5.2\" tctis=\"libtss2-tctildr\" tcti-default=tcti-device"
+    }
+  }
+}
