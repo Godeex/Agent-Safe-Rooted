@@ -10,7 +10,7 @@
   "rooted_unmodeled_denied": 3,
   "abl02_bound_breaches": 2,
   "latency_p99_ms": "UNAVAILABLE(needs TDX/attested-approver prototype; not fabricated here)",
-  "runtime_ms": 0.622,
+  "runtime_ms": 0.48,
   "mode": "EXP-02",
   "verdict": "PASS",
   "result_sha256": "sha256:5149cde5c615610d5766d88d01a68a269d348c8c6047f9f63854815b67923dd9"

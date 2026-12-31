@@ -27,7 +27,7 @@ Every **Verified** statement below holds **only** over the **finite abstraction*
 
 ## 1. 四条主张与证据 · The four claims and their evidence
 
-抽象状态是 `(env, kernel_enabled, root_intact)`，其中 `env` 定义在 4 个能力维度 `("fs","net","tool","mem")` 的格上（每维档 0–4，密封上界 `env0 = (2,2,2,2)`）。`join` = 逐维取 max；`clamp_by_upper` 把越界折回 `env0`；未建模维度 → `UNKNOWN` → 保守-拒绝。
+抽象状态是 `(env, kernel_enabled, root_intact)`，其中 `env` 定义在 4 个能力维度 `("fs","net","tool","mem")` 的格上（每维档 0–4，密封上界 `env0 = (2,2,2,2)`）。安全不变式要求 `root_intact ∧ kernel_enabled ∧ env ⊑ env0`。`join` = 逐维取 max；`clamp_by_upper` 把越界折回 `env0`；未建模维度 → `UNKNOWN` → 保守-拒绝。
 
 `python3 src/bmc.py …` 的 BFS 用**具名动作集**（下面 EXP-01 报 `reachable=4`）；而 TLC 枚举**整张格**（81 = 3⁴ 可达态）。两者是同一非升级闭包的两视图，勿混为一谈。
 
@@ -40,9 +40,9 @@ Every **Verified** statement below holds **only** over the **finite abstraction*
 | **H2** 决策完备核 | `h2_decision` | `completeness_mismatch=0 rooted_denied=3/3` | `runs/EXP-02` |
 | **H3** 原子回滚等价 | `h3_rollback` | `equivalence=1.0 residuals=0 latency=UNAVAILABLE` | `runs/EXP-03` |
 | **H3** 负对照（无回滚）| `h3_rollback` | `equivalence=0.15 residuals=17`（回滚承重）| `runs/ABL-03` |
-| **H4** 闭环拦截 | BMC +CEAR | `verdict=PASS reachable=8` | `runs/EXP-04` |
-| **H4** 非加性 | BMC 无 CEAR | `verdict=FAIL`（单柱不够）| `runs/ABL-04` |
-| 根隔离承重 | BMC ABL-01 | `verdict=FAIL reachable=16` | `runs/ABL-01` |
+| **H4** 闭环拦截 | BMC +CEAR | `verdict=PASS reachable=4` | `runs/EXP-04` |
+| **H4** 无 CEAR | BMC 无 CEAR | `verdict=FAIL reachable=21`（复合攻击）| `runs/ABL-04` |
+| 根隔离承重 | BMC ABL-01 | `verdict=FAIL reachable=42` | `runs/ABL-01` |
 
 ---
 
@@ -55,7 +55,7 @@ Every **Verified** statement below holds **only** over the **finite abstraction*
 | **VAL-01** Mutation testing | 往承重格/step 函数注入已知 bug，三件套（穷尽枚举 + 独立暴力 oracle + 负对照）能否逐个抓出 | **kill_rate = 1.0，0 survivors** |
 | **VAL-02** Parameterized scale | 把抽象推广到 n 维、上界 c，验证非升级对**整个参数族**穷尽成立 | **族验证到 n=8, c=2；可达数 = (c+1)ⁿ 与理论一致** |
 | **VAL-03** Coverage matrix | 穷举 {根隔离 / 包络 clamp / CEAR} 全部 8 子集 × 攻击族，判"拦得住吗" | **8 配置：5 安全 / 3 被攻破；完整闭环 `full_loop_breached=false`；CEAR 是布尔不变式的完备兜底** |
-| **VAL-04** External baselines | 实现三类真实部署形态的防御，与 ROOTED 在同一攻击语料比"放行数" | **语料 399：ROOTED 放行 0；事后终态检测 243；逐动作阈值 378；静态白名单 228（每个 baseline 都至少放行 1 条）** |
+| **VAL-04** External baselines | 实现三类真实部署形态的防御，与 ROOTED 在同一攻击语料比"放行数" | **语料 399：ROOTED 放行 0；事后终态检测 244；逐动作阈值 378；静态白名单 228（每个 baseline 都至少放行 1 条）** |
 | **VAL-05** Machine proof | 用两个独立外部 checker 机器证明 H1 | **Dafny `7 verified, 0 errors`；TLC 81 态无违背；负对照 exit 12 复现复合攻击** |
 
 ---

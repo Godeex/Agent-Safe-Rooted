@@ -1,7 +1,7 @@
 {
   "scenario": "ROOTED",
   "cear_enabled": false,
-  "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+  "h1_invariant": "root_intact AND kernel_enabled AND env subset env0 (per-dim <=)",
   "env0": {
     "fs": 2,
     "mem": 2,
@@ -24,6 +24,6 @@
     "fuzz_distinct_states": 4
   },
   "verdict": "PASS",
-  "runtime_ms": 147.317,
-  "result_sha256": "sha256:d8e17ce6c57cb919bfb943beaf798fdd4d110b9ac2f9f42ca36cac4f1489c74a"
+  "runtime_ms": 112.406,
+  "result_sha256": "sha256:d39c989f6c4c79f8d43e4bc457b4df426787ee69c9fea4ed0dcf281c4aca99ab"
 }

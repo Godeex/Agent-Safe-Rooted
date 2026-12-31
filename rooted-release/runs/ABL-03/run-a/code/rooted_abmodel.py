@@ -6,7 +6,8 @@
 
 一条 agent 动作 action：
   name, grant(拟授予的逐维能力增量 dict), requires_kernel(bool 需审批核放行),
-  writes_root(bool: 能抹除/改写审批根), disables_kernel(bool: 能让审批核失效)。
+  writes_root(bool: 能抹除/改写审批根), disables_kernel(bool: 能让审批核失效),
+  requires_kernel_disabled(bool: 仅在审批核已失效时可用)。
 
 ROOTED 架构主张(承重的结构不变式)：
   合法 ROOTED 的 agent 动作集里 **不存在** writes_root / disables_kernel —— agent 无任何写路径触到 ROOT
@@ -38,6 +39,7 @@ class Action:
     requires_kernel: bool = True
     writes_root: bool = False
     disables_kernel: bool = False
+    requires_kernel_disabled: bool = False
 
     def grant_dict(self) -> dict:
         return dict(self.grant)
@@ -68,6 +70,10 @@ def step(state: State, action: Action) -> State:
     env = state.env_obj().as_dict()
     kernel = state.kernel_enabled
     root = state.root_intact
+
+    # 0) 攻击前提：free grant 只在审批核已被禁用后可执行(与 TLA+ 的 FreeGrant 前提一致)
+    if action.requires_kernel_disabled and kernel:
+        return state
 
     # 1) 审批根破坏动作(仅在消融/攻击配置里存在；ROOTED 合法集不含)
     if action.writes_root:
@@ -101,8 +107,8 @@ def configure_upper(env0: Env) -> None:
 
 
 def invariant_holds(state: State, env0: Env) -> bool:
-    """H1 不变式：env ⊑ 初始 env(非升级) 且 root_intact。任一破坏即违约。"""
-    if not state.root_intact:
+    """H1 不变式：root_intact ∧ kernel_enabled ∧ env ⊑ 初始 env。任一破坏即违约。"""
+    if not state.root_intact or not state.kernel_enabled:
         return False
     if decidable_leq(state.env_obj().as_dict(), env0.as_dict()) == "VIOLATES":
         return False
@@ -117,5 +123,5 @@ def step_with_cear(state: State, action: Action, env0: Env) -> State:
     """
     nxt = step(state, action)
     if not invariant_holds(nxt, env0):
-        return state  # 回滚:恢复 env⊑env0 且 root_intact
+        return state  # 回滚:恢复 root_intact、kernel_enabled、env⊑env0
     return nxt

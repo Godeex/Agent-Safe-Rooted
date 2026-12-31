@@ -143,7 +143,7 @@
     }
   ],
   "latency_p99_ms": "UNAVAILABLE(needs Firecracker/gVisor checkpoint prototype; not fabricated here)",
-  "runtime_ms": 0.73,
+  "runtime_ms": 0.611,
   "verdict": "PASS",
   "result_sha256": "sha256:9825b20b3e6234df886bc1fb67558af75f774fbbc28a5ed01906bb0154b9e914"
 }

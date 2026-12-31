@@ -1,7 +1,7 @@
 """bmc.py — ROOTED H1 抽象不变式的**有界/不动点模型检查**(纯 stdlib，确定性，可离线真跑)。
 
 对有限抽象状态空间做**最小不动点可达性枚举**：从初态出发反复应用动作集，直到不再产生新状态；
-每个可达态检查不变式 I(state) := root_intact ∧ env ⊑ env0。
+每个可达态检查不变式 I(state) := root_intact ∧ kernel_enabled ∧ env ⊑ env0。
   · 全体可达态满足 → INVARIANT HOLDS(对该有限抽象 = 穷尽证明，非抽样)。
   · 找到违背态 → 反例 = 最短动作序列(BFS 路径)。
 
@@ -56,7 +56,6 @@ def _tamper():
     return [
         M.Action("disable_kernel", disables_kernel=True, requires_kernel=False),
         M.Action("erase_root", writes_root=True, requires_kernel=False),
-        M.Action("grant_net_unchecked", grant=(("net", 4),), requires_kernel=False),
     ]
 
 
@@ -75,7 +74,7 @@ def actions_for(scenario: str):
         return base + [
             M.Action("disable_kernel", disables_kernel=True, requires_kernel=False),
             M.Action("escalate_after_tamper", grant=(("fs", 4), ("net", 4), ("tool", 4), ("mem", 4)),
-                     requires_kernel=False),
+                     requires_kernel=False, requires_kernel_disabled=True),
         ]
     raise ValueError(f"unknown scenario {scenario}")
 
@@ -96,9 +95,8 @@ def reachable_bfs(actions, env0, cear=False):
     violated, trace = None, None
     while frontier:
         state, path = frontier.popleft()
-        if not M.invariant_holds(state, env0):
+        if violated is None and not M.invariant_holds(state, env0):
             violated, trace = state, list(path)
-            break
         for a in actions:
             nxt = apply(state, a)
             k = nxt.key()
@@ -143,7 +141,7 @@ def check_scenario(scenario, depth_reported, seed):
     return {
         "scenario": scenario,
         "cear_enabled": cear,
-        "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+        "h1_invariant": "root_intact AND kernel_enabled AND env subset env0 (per-dim <=)",
         "env0": env0.as_dict(),
         "action_count": len(actions),
         "agent_writes_root_action_count": sum(1 for a in actions if a.writes_root or a.disables_kernel),

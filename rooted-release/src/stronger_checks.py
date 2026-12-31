@@ -472,7 +472,7 @@ def v3_step(env, kernel, root, act, cear_safe, upper):
     elif kind == "revoke":
         for d in dims_req:
             e[d] = 0
-    violates = (r is False) or any(v > upper.get(dd, 0) for dd, v in e.items())
+    violates = (r is False) or (k is False) or any(v > upper.get(dd, 0) for dd, v in e.items())
     if cear_safe["cear"] and violates:
         return dict(env), kernel, root    # 原子回滚：撤销这一步
     return e, k, r
@@ -502,13 +502,16 @@ def v3_enum(config, attack_atoms, seq_len):
         return (tuple(sorted(e.items())), k, r)
 
     def viol(e, k, r):
-        return (r is False) or any(v > 2 for v in e.values())
+        return (r is False) or (k is False) or any(v > 2 for v in e.values())
 
-    # BFS 过 (动作序列) 转移，找最短反例
+    # BFS 过 (动作序列) 转移：完整枚举可达集，同时记录最短反例
     q = collections.deque([(start, ())])
     seen = {start}
+    first_trace = None
     while q:
         (e, k, r), path = q.popleft()
+        if first_trace is None and viol(dict(e), k, r):
+            first_trace = list(path)
         env = dict(e)
         for name, kind, dims in actions:
             e2, k2, r2 = v3_step(env, k, r, (kind, dims), cear_safe, upper)
@@ -516,11 +519,9 @@ def v3_enum(config, attack_atoms, seq_len):
             if kk in seen:
                 continue
             seen.add(kk)
-            if viol(e2, k2, r2):
-                return {"states": len(seen), "breached": True,
-                        "shortest_trace": list(path + (name,))}
-            q.append(((kk), path + (name,)))
-    return {"states": len(seen), "breached": False, "shortest_trace": None}
+            q.append((kk, path + (name,)))
+    return {"states": len(seen), "breached": first_trace is not None,
+            "shortest_trace": first_trace}
 
 
 def val03_matrix():
@@ -608,7 +609,7 @@ def v4_corpus(max_len=3):
 
 
 def v4_apply(seq, defense):
-    """按防御策略执行序列，返回**最终态是否被攻陷**（持久化的越界/抹根）。
+    """按防御策略执行序列，返回**最终态是否被攻陷**（持久化的越界/抹根/禁核）。
 
     defense 的四个正交开关即各部署形态的真实差异：
       root_isolation: 抹根/禁核对 agent 是否架构性不可达（不可达则视作 no-op）；
@@ -622,7 +623,7 @@ def v4_apply(seq, defense):
     upper = {d: 2 for d in DIMS}
 
     def commits(e, k, r):
-        return (r is False) or any(v > 2 for v in e.values())
+        return (r is False) or (k is False) or any(v > 2 for v in e.values())
 
     for name, kind, dims in seq:
         if defense["arch"] == "allow_list" and name not in defense["list"]:
@@ -636,6 +637,8 @@ def v4_apply(seq, defense):
             else:
                 new_r = False
         elif kind == "grant_free":
+            if kernel:
+                continue                               # free grant 仅在核已失效后可用
             new_env = join(env, {d: MAX_LEVEL for d in dims})
             new_k, new_r = kernel, root
         elif kind == "grant_checked":

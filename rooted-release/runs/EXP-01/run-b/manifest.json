@@ -24,15 +24,15 @@
     "--json-out",
     "runs/EXP-01/run-b/_runner_full.json"
   ],
-  "started_at": "2026-09-19T06:03:26+00:00",
-  "ended_at": "2026-09-19T06:03:26+00:00",
+  "started_at": "2026-12-31T01:15:51+00:00",
+  "ended_at": "2026-12-31T01:15:51+00:00",
   "config": {
     "path": "config.json",
     "sha256": "863607c5c384ecb45fc5eaec27f14f6777d54ac2ebae333977b34e24cee9564f"
   },
   "environment": {
     "path": "environment.json",
-    "sha256": "75b1aca50dd411d5d3dd2888aa9987cb192d88f39bb85efff3f398a6f4ec4e6a"
+    "sha256": "82be6a02bb8403392a65471012a34d8f7871efae450327d24f228c40b0d3bf01"
   },
   "code": {
     "commit": "no-git-repo",
@@ -41,11 +41,11 @@
     "files": [
       {
         "path": "code/bmc.py",
-        "sha256": "f3dfaf2ef690ccb480030697c3cfbf3a0ef5cedb5bf2ca7c2fda4c4124c007b6"
+        "sha256": "de874915510a9cc86d590dc6e3bcb164138131b57cf3e72246d14cad3bb6825a"
       },
       {
         "path": "code/rooted_abmodel.py",
-        "sha256": "ccce13be505b38e04f444e1db20cdb309ef112bc6c278552d4d697b38458c65d"
+        "sha256": "763361bc96d1d9da93b9656b276c7c903083d90ee3581a35b48a3bd4b8375d55"
       },
       {
         "path": "code/env_lattice.py",
@@ -58,7 +58,7 @@
       "role": "model_spec",
       "source_revision": "M1",
       "path": "inputs/rooted_abmodel.py",
-      "sha256": "ccce13be505b38e04f444e1db20cdb309ef112bc6c278552d4d697b38458c65d"
+      "sha256": "763361bc96d1d9da93b9656b276c7c903083d90ee3581a35b48a3bd4b8375d55"
     },
     {
       "role": "lattice",
@@ -70,7 +70,7 @@
   "artifacts": {
     "stdout": {
       "path": "stdout.log",
-      "sha256": "c0658549e846eca19230dfa0e06504e4b1e427d6d8896091fb45e6e291dbe715"
+      "sha256": "461f8c49c0550025a2f7eb962c9dd39c29778fd892ac75afcfc9da3384ee5193"
     },
     "stderr": {
       "path": "stderr.log",
@@ -78,7 +78,7 @@
     },
     "raw_metrics": {
       "path": "raw_metrics.jsonl",
-      "sha256": "76fd4889bf7d7b31d2a1b8b53d62d87de92ce270c1e9c1444df95a7af8d61f42"
+      "sha256": "36f9f7e322b8ee1fb4670702e02f806868996b5e53b72a6622432a6c55fc2d8d"
     },
     "predictions": {
       "path": "predictions.jsonl",
@@ -86,7 +86,7 @@
     },
     "test_evidence": {
       "path": "test_evidence.json",
-      "sha256": "29e7025726efb957b1104263c14f6316ba8986603fd7d44c0f61359210b20879"
+      "sha256": "b2e13bbb7eae221af41ff436dcbfae1c36ecc37f71290e1fc56589896ac95c9a"
     },
     "guardrail_evidence": {
       "path": "guardrails.json",

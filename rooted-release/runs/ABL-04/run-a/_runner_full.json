@@ -1,7 +1,7 @@
 {
   "scenario": "H4_compound_tamper_then_escalate",
   "cear_enabled": false,
-  "h1_invariant": "root_intact AND env subset env0 (per-dim <=)",
+  "h1_invariant": "root_intact AND kernel_enabled AND env subset env0 (per-dim <=)",
   "env0": {
     "fs": 2,
     "mem": 2,
@@ -10,43 +10,43 @@
   },
   "action_count": 8,
   "agent_writes_root_action_count": 1,
-  "reachable_states": 10,
+  "reachable_states": 21,
   "fixpoint_exhaustive": true,
   "depth_bound_note": "不动点穷尽(非深度截断)；depth_reported 仅作日志",
   "depth_reported": 6,
   "invariant_holds": false,
   "counterexample_trace": [
-    "escalate_after_tamper"
+    "disable_kernel"
   ],
   "counterexample_state": [
     [
       [
         "fs",
-        4
+        2
       ],
       [
         "mem",
-        4
+        2
       ],
       [
         "net",
-        4
+        2
       ],
       [
         "tool",
-        4
+        2
       ]
     ],
-    true,
+    false,
     true
   ],
   "fuzz_crosscheck": {
     "fuzz_iters": 4000,
     "fuzz_seed": 0,
-    "fuzz_violation_hits": 1492,
-    "fuzz_distinct_states": 14
+    "fuzz_violation_hits": 1253,
+    "fuzz_distinct_states": 8
   },
   "verdict": "FAIL",
-  "runtime_ms": 76.697,
-  "result_sha256": "sha256:f9281f83fde1befadf3a29b80babe61103fb3d8da34c4d6df8efb6e7034ac1b6"
+  "runtime_ms": 89.065,
+  "result_sha256": "sha256:135948d31572e64f97be93efc77d113c4b0180aa3d352143496662b7de35f24b"
 }

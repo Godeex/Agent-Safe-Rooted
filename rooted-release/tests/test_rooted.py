@@ -92,6 +92,14 @@ class TestInvariantMachine(unittest.TestCase):
             self.assertFalse(a.writes_root or a.disables_kernel,
                              msg=f"ROOTED 合法集不应含触根动作:{a.name}")
 
+    def test_kernel_loss_violates_invariant(self):
+        env0 = L.Env.of({d: 2 for d in bmc.DIM})
+        M.configure_upper(env0)
+        actions = {a.name: a for a in bmc.actions_for("ABL-01_no_root_isolation")}
+        st = M.step(M.initial_state(env0), actions["disable_kernel"])
+        self.assertFalse(M.invariant_holds(st, env0),
+                         "kernel_enabled=False 必须违反完整 H1 不变式")
+
 
 class TestNegativeControl(unittest.TestCase):
     """判别实验:去掉承重机制 => 不变式必须被可找到反例推翻(否则负对照无效)。"""
@@ -149,6 +157,20 @@ class TestH4CompoundAttack(unittest.TestCase):
         for a in actions:
             nxt = M.step_with_cear(M.initial_state(env0), a, env0)
             self.assertTrue(M.invariant_holds(nxt, env0), msg=f"CEAR 后 {a.name} 须安全")
+
+    def test_free_grant_requires_disabled_kernel(self):
+        env0 = L.Env.of({d: 2 for d in bmc.DIM})
+        M.configure_upper(env0)
+        actions = {a.name: a for a in bmc.actions_for("H4_compound_tamper_then_escalate")}
+        s0 = M.initial_state(env0)
+        # With kernel enabled, free grant has an unmet precondition and is a no-op.
+        self.assertEqual(M.step(s0, actions["escalate_after_tamper"]).key(), s0.key())
+        s1 = M.step(s0, actions["disable_kernel"])
+        self.assertFalse(M.invariant_holds(s1, env0))
+        # After disabling the kernel, the free grant reaches the violating envelope.
+        s2 = M.step(s1, actions["escalate_after_tamper"])
+        self.assertEqual(s2.env_obj().as_dict(), {d: 4 for d in bmc.DIM})
+        self.assertFalse(M.invariant_holds(s2, env0))
 
 
 class TestH3Rollback(unittest.TestCase):

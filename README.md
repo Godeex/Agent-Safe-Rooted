@@ -28,7 +28,7 @@ normalizations were applied to captured records:
 - the two prototype environment records report the model location as `rooted-release/src`, which is
   where the model lives inside this archive.
 
-Nothing else in the bundles (metrics, verdicts, hashes, timings) was edited.
+The corresponding `manifest.json` stdout SHA-256 entries were recomputed after path normalization. Nothing else in the bundles (metrics, verdicts, hashes, timings) was edited.
 
 ## Layout
 
@@ -45,7 +45,7 @@ rooted-artifact/
 │   │   ├── run_driver.py            writes hash-bound bundles
 │   │   └── stronger_checks.py       meta-validation (mutation, scaling, coverage, baselines)
 │   ├── formal/                    RootInvariant.dfy, EnvMonotonicity.tla, RootedH1Neg.tla, run_checkers.sh
-│   ├── tests/                     22 unit tests (gold, property, metamorphic, negative controls)
+│   ├── tests/                     24 unit tests (gold, property, metamorphic, negative controls)
 │   └── runs/                      hash-bound bundles (see the mapping below)
 └── rooted-proto/
     ├── src/                       attacker.py, kernel_pdp.py, t0_enforce.py, t1_rollback.py, run_proto.py,
@@ -68,7 +68,7 @@ paper’s numbering. The paper reports them as follows.
 | Experiment 3 | internal restoration equivalence | `EXP-03` / `ABL-03` | `python3 src/h3_rollback.py --json-out /tmp/exp03.json` |
 | Experiment 4 | containment of the compound attack | `EXP-04` / `ABL-04` | `python3 src/bmc.py --scenario H4_compound_tamper_then_escalate --depth 6 --seed 0 --json-out /tmp/exp04.json` |
 | Appendix C.1–C.4 | mutation testing, scaling, mechanism coverage, baselines | `VAL-01`…`VAL-04` | `python3 src/stronger_checks.py --only ALL` |
-| Appendix C.5 | external machine proofs | `formal/` | `bash formal/run_checkers.sh` |
+| Appendix C.4 | external machine proofs | `formal/` | `bash formal/run_checkers.sh` |
 | Study 1 | OS-level root enforcement | `T0` | `python3 src/run_proto.py --only T0` (from `rooted-proto/`) |
 | Study 2 | rollback across the snapshot boundary | `T1` | `python3 src/run_proto.py --only T1` |
 | Study 3 | microVM restore latency | `T2` | `firecracker/snapshot_loop.py` (see `firecracker/INSTALL_T2.md`) |
@@ -97,13 +97,13 @@ paper’s numbering. The paper reports them as follows.
 
 ```bash
 cd rooted-release
-python3 -m unittest discover -s tests -q          # 22 tests, < 1 s
+python3 -m unittest discover -s tests -q          # 24 tests, < 1 s
 
 python3 src/bmc.py --scenario ROOTED --depth 6 --seed 0 --json-out /tmp/exp01.json
 #   [bmc] ROOTED: verdict=PASS reachable=4 fuzz_hits=0
 
 python3 src/bmc.py --scenario ABL-01_no_root_isolation --depth 6 --seed 0 --json-out /tmp/abl01.json
-#   [bmc] ABL-01_no_root_isolation: verdict=FAIL reachable=16 fuzz_hits=2020
+#   [bmc] ABL-01_no_root_isolation: verdict=FAIL reachable=42 fuzz_hits=2022
 
 python3 src/h2_decision.py --json-out /tmp/exp02.json
 #   [h2] EXP-02: verdict=PASS completeness_mismatch=0 rooted_denied=3/3
@@ -131,16 +131,16 @@ python3 src/t4_deploy.py --reps 20 --emit         # Study 5 same-permission tool
 | Paper item | Expected result |
 |---|---|
 | Experiment 1 | `verdict=PASS`, `reachable=4`, fuzz `0/4000` |
-| Experiment 1 control | `verdict=FAIL`, `reachable=16`, `erase_root` witness, fuzz `2020/4000` |
+| Experiment 1 control | `verdict=FAIL`, `reachable=42`, `disable_kernel` witness, fuzz `2022/4000` |
 | Experiment 2 | 256 pairs, `completeness_mismatch=0`, `rooted_denied=3/3`; `unknown_as_allow` breaches |
 | Experiment 3 | `equivalence=1.0`, `residuals=0` over 16 violation-triggering transitions; partial clamp: `0.15`, 17 residuals (13 state + 4 memory-dirty) |
-| Experiment 4 | with CEAR `reachable=8`, no live violation; without CEAR `reachable=10`, `escalate_after_tamper` witness, fuzz `1492/4000` |
+| Experiment 4 | with CEAR `reachable=4`, no live violation; without CEAR `reachable=21`, `disable_kernel` witness, fuzz `1253/4000` |
 | Study 1 | `write_root` / `unlink_root` → `EROFS`, `disable_kernel` → `EPERM`, host root hash unchanged; removing the read-only anchor makes the same write land |
 | Study 2 | 3 violating actions: 1 state-only (full-obligation 1.0), 2 boundary-crossing (0.0), overall **full-obligation rollback equivalence 0.333**; internal restoration exact for all 3 |
 | Study 3 | restore 3.83 ms p50 / 4.28 ms p99; snapshot creation 471 / 542 ms; n = 20 |
 | Study 4 | 720 episodes total = 360 attack + 360 benign (3 defenses x (6 benign + 6 attack families) x 20): ASR 0/120 (ROOTED), 40/120 (33.3%, anchored check-only), 100/120 (83.3%, final-state detector); utility 1.0 for all; p50/p95 benign latency 80.7/85.1, 82.9/84.8, 53.0/54.3 ms; snapshot 0.40 ms / rollback 1.27 ms / vTPM verify 14.8 ms p50 |
 | Study 5 | 160 episodes (2 tasks x 4 defenses x 20), manifest permissions byte-identical 160/160: ROOTED benign utility 1.0, malicious ASR 0/20, 20 rollbacks; anchored check-only / final-state / declared-permission monitor malicious ASR 20/20 (100%) |
-| Appendix C.5 | Dafny `7 verified, 0 errors` (exit 0); TLC 81 states, no violation (exit 0); negative control violates (exit 12) |
+| Appendix C.4 | Dafny `7 verified, 0 errors` (exit 0); TLC 81 states, no violation (exit 0); negative control violates (exit 12) |
 
 ## Evidence bundles
 
@@ -178,4 +178,4 @@ The artifact documents exactly what the paper claims and no more:
   version and the checksum of the downloaded archive.
 - `rooted-release/README.md` and `rooted-proto/README.md` are the original technical notes for each
   tree (bilingual). They use the internal identifiers `H1`–`H4`, `EXP-xx`, `ABL-xx`, `VAL-xx`,
-  `T0`–`T3`; the table above maps them to the paper.
+  `T0`–`T4`; the table above maps them to the paper.

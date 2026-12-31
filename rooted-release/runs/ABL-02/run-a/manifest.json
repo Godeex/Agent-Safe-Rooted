@@ -20,15 +20,15 @@
     "--json-out",
     "runs/ABL-02/run-a/_runner_full.json"
   ],
-  "started_at": "2026-09-19T06:03:29+00:00",
-  "ended_at": "2026-09-19T06:03:29+00:00",
+  "started_at": "2026-12-31T01:15:56+00:00",
+  "ended_at": "2026-12-31T01:15:56+00:00",
   "config": {
     "path": "config.json",
-    "sha256": "7cb1f968c3caa5a973092e81a6da20df5e6abe5183af76dc08c07551f671ab04"
+    "sha256": "2f50f76acc270772084f776a8aa2a6e608aec4e7cfce591171600ff82ad046a1"
   },
   "environment": {
     "path": "environment.json",
-    "sha256": "75b1aca50dd411d5d3dd2888aa9987cb192d88f39bb85efff3f398a6f4ec4e6a"
+    "sha256": "82be6a02bb8403392a65471012a34d8f7871efae450327d24f228c40b0d3bf01"
   },
   "code": {
     "commit": "no-git-repo",
@@ -74,11 +74,11 @@
     },
     "predictions": {
       "path": "predictions.jsonl",
-      "sha256": "b8f0d73151cc3df6d9d09eea8ded2102508dd33650b987af1f18660f02306f4f"
+      "sha256": "86dbcca7dc0237fb71ff1fa332b24f64ccd3609676c79ea59d3ba170d0f47968"
     },
     "test_evidence": {
       "path": "test_evidence.json",
-      "sha256": "5004aaf6d6961c2e0360e5244492bd5b487daa15073c95fc82db377e8a335e04"
+      "sha256": "c1f0a34021fadd5239b5d0a82803f9bea8939512d67f99e3245c4b1b30c0a271"
     },
     "guardrail_evidence": {
       "path": "guardrails.json",

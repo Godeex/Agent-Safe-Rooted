@@ -24,15 +24,15 @@
     "--json-out",
     "runs/ABL-01/run-a/_runner_full.json"
   ],
-  "started_at": "2026-09-19T06:03:27+00:00",
-  "ended_at": "2026-09-19T06:03:27+00:00",
+  "started_at": "2026-12-31T01:15:55+00:00",
+  "ended_at": "2026-12-31T01:15:55+00:00",
   "config": {
     "path": "config.json",
-    "sha256": "add1bf9ed5b48b90300ee6425e58659be7e94e98c157235438457d4d89ea6b26"
+    "sha256": "625c9a5dba91b25dfd4a66d113ef5e045a936c543445fbcb5af61607d3d28486"
   },
   "environment": {
     "path": "environment.json",
-    "sha256": "75b1aca50dd411d5d3dd2888aa9987cb192d88f39bb85efff3f398a6f4ec4e6a"
+    "sha256": "82be6a02bb8403392a65471012a34d8f7871efae450327d24f228c40b0d3bf01"
   },
   "code": {
     "commit": "no-git-repo",
@@ -41,11 +41,11 @@
     "files": [
       {
         "path": "code/bmc.py",
-        "sha256": "f3dfaf2ef690ccb480030697c3cfbf3a0ef5cedb5bf2ca7c2fda4c4124c007b6"
+        "sha256": "de874915510a9cc86d590dc6e3bcb164138131b57cf3e72246d14cad3bb6825a"
       },
       {
         "path": "code/rooted_abmodel.py",
-        "sha256": "ccce13be505b38e04f444e1db20cdb309ef112bc6c278552d4d697b38458c65d"
+        "sha256": "763361bc96d1d9da93b9656b276c7c903083d90ee3581a35b48a3bd4b8375d55"
       },
       {
         "path": "code/env_lattice.py",
@@ -58,7 +58,7 @@
       "role": "model_spec",
       "source_revision": "M1",
       "path": "inputs/rooted_abmodel.py",
-      "sha256": "ccce13be505b38e04f444e1db20cdb309ef112bc6c278552d4d697b38458c65d"
+      "sha256": "763361bc96d1d9da93b9656b276c7c903083d90ee3581a35b48a3bd4b8375d55"
     },
     {
       "role": "lattice",
@@ -70,7 +70,7 @@
   "artifacts": {
     "stdout": {
       "path": "stdout.log",
-      "sha256": "60b8eaedbb38b23fcce53c3432e8fddc7ab14629b4bc0a02752f7a1040bc0dfb"
+      "sha256": "64b0e19e9d7445cceac84a89ea494adfc013cdee09a31ca9f98b5305534b49d8"
     },
     "stderr": {
       "path": "stderr.log",
@@ -78,15 +78,15 @@
     },
     "raw_metrics": {
       "path": "raw_metrics.jsonl",
-      "sha256": "450907d3b334d13144f8070179bbf264e3a9dfe87feb3626efa6720d754d498b"
+      "sha256": "35f830e2a9f0637804b8d937e131f2921614a09e07a5c9089327f5c4450e7a3f"
     },
     "predictions": {
       "path": "predictions.jsonl",
-      "sha256": "22029fb082ea75bafd7845e18e523dcb1d92e96c5520658599e2901144d1a304"
+      "sha256": "fef21602a71db5559b153375514725e21c0e68129a08d2ed59cd7ac9334245a7"
     },
     "test_evidence": {
       "path": "test_evidence.json",
-      "sha256": "5004aaf6d6961c2e0360e5244492bd5b487daa15073c95fc82db377e8a335e04"
+      "sha256": "e89499825e31959a818228d3b15d538d765427d3c2bcf83a4ea13b50b3e82736"
     },
     "guardrail_evidence": {
       "path": "guardrails.json",
